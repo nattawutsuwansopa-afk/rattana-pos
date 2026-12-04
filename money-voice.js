@@ -53,5 +53,28 @@ function speakMoney(amount) {
     voice.lang = "th-TH";
     voice.rate = 0.9;
     voice.volume = 1;
+    const audio = new (window.AudioContext ||
+    window.webkitAudioContext)();
+
+const bell = audio.createOscillator();
+const gain = audio.createGain();
+
+bell.type = "sine";
+bell.frequency.value = 1046.5;
+
+bell.connect(gain);
+gain.connect(audio.destination);
+
+gain.gain.setValueAtTime(0.2, audio.currentTime);
+gain.gain.exponentialRampToValueAtTime(
+    0.001, audio.currentTime + 0.5
+);
+
+bell.onended = () => {
+    audio.close();
     window.speechSynthesis.speak(voice);
+};
+
+bell.start();
+bell.stop(audio.currentTime + 0.5);
 }
