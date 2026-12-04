@@ -43,6 +43,7 @@ function speakMoney(amount) {
     const baht = Math.floor(total / 100);
     const satang = total % 100;
 
+    showMoneyPopup(amount);
     const words = thaiNumber(baht) + "บาท" +
         (satang ? thaiNumber(satang) + "สตางค์" : "");
 
@@ -77,4 +78,39 @@ bell.onended = () => {
 
 bell.start();
 bell.stop(audio.currentTime + 0.5);
+}
+function showMoneyPopup(amount) {
+    const old = document.getElementById("money-voice-popup");
+    if (old) old.remove();
+
+    const popup = document.createElement("div");
+    popup.id = "money-voice-popup";
+
+    popup.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: #15803d;
+        color: white;
+        padding: 20px 28px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px #0003;
+        z-index: 99999;
+        font-family: Tahoma, sans-serif;
+        pointer-events: none;
+    `;
+
+    popup.innerHTML = `
+        <div>✓ ได้รับเงินเข้า</div>
+        <div style="font-size:32px;font-weight:bold">
+            ฿${Number(amount).toLocaleString("th-TH", {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            })}
+        </div>
+    `;
+
+    document.body.appendChild(popup);
+
+    setTimeout(() => popup.remove(), 5000);
 }
