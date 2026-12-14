@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rattana POS">
-  <title>Rattana POS - User Email Password v6.18.66</title>
+  <title>Rattana POS - Smart Search Product Fit v6.18.68</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -728,7 +728,7 @@ function isSupabaseRecoveryUrl(){const a=parseSupabaseAuthUrl();return a.type===
 function cleanSupabaseRecoveryUrl(){localStorage.removeItem(SUPABASE_RECOVERY_PENDING_KEY);try{history.replaceState(null,'',location.pathname)}catch(_){} }
 function supabaseLoginScreen(message='',kind='error'){
   supabaseRecoveryMode=false;supabaseBootDone=true;const app=document.getElementById('app'),msgClass=kind==='success'?'bg-emerald-50 border-emerald-200 text-emerald-700':'bg-red-50 border-red-200 text-red-700',saved=rememberedSupabaseEmail();
-  app.innerHTML=`<div class="min-h-screen flex items-center justify-center p-4" style="background:${state.config.background_color}"><div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-7"><div class="text-center mb-6"><div class="text-6xl">🔗</div><h1 class="text-2xl font-bold mt-2">เชื่อมเครื่องกับร้าน</h1><p class="text-slate-500">ทำครั้งเดียวบนเครื่องนี้</p><p class="text-xs text-emerald-700 mt-1">หลังเชื่อมแล้ว ผู้ใช้เข้าได้ด้วยอีเมล+รหัสผ่าน POS หรือชื่อ+PIN • v6.18.66</p></div>${message?`<div class="${msgClass} border rounded-xl p-3 mb-3 text-sm">${esc(message)}</div>`:''}<form autocomplete="on" onsubmit="event.preventDefault();doSupabaseLogin()"><label class="block font-semibold mb-1">อีเมลเจ้าของร้าน</label><input id="sbEmail" name="email" type="email" value="${esc(saved)}" autocomplete="username" class="w-full border rounded-xl px-4 py-3 mb-3" placeholder="owner@example.com" onkeydown="if(event.key==='Enter')document.getElementById('sbPassword').focus()"><label class="block font-semibold mb-1">รหัสผ่านบัญชีเจ้าของร้าน</label><div class="relative"><input id="sbPassword" name="password" type="password" autocomplete="current-password" class="w-full border rounded-xl pl-4 pr-12 py-3"><button type="button" onclick="toggleSupabasePassword('sbPassword',this)" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xl">👁️</button></div><label class="flex items-center gap-2 mt-3 text-sm"><input id="sbRememberEmail" type="checkbox" checked> จำอีเมลบนเครื่องนี้</label><button id="sbLoginBtn" type="submit" class="w-full mt-4 rounded-xl py-3 bg-emerald-600 text-white font-bold text-lg">เชื่อมเครื่องนี้กับร้าน</button></form>${canUseOfflinePinAccess()?`<button type="button" onclick="enterOfflinePinMode('เข้าใช้งานจากข้อมูลที่บันทึกไว้ในเครื่อง')" class="w-full mt-2 rounded-xl py-3 bg-indigo-50 border border-indigo-300 text-indigo-900 font-bold">📴 เข้า POS ด้วยบัญชีผู้ใช้ / PIN ออฟไลน์</button>`:''}<button type="button" onclick="supabaseForgotPasswordScreen()" class="w-full mt-2 rounded-xl py-3 bg-amber-50 border border-amber-300 text-amber-900 font-bold">🔑 ลืมรหัสผ่านเจ้าของร้าน?</button><div class="mt-4 rounded-xl bg-sky-50 border border-sky-200 p-3 text-sm text-sky-900"><b>ง่ายแบบหน้าร้าน:</b> บัญชี Supabase ใช้เฉพาะตอนเชื่อมเครื่องครั้งแรก หลังเชื่อมสำเร็จ ผู้ใช้เข้า POS ด้วยอีเมล+รหัสผ่าน POS หรือชื่อ+PIN ได้</div></div></div>`;
+  app.innerHTML=`<div class="min-h-screen flex items-center justify-center p-4" style="background:${state.config.background_color}"><div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-7"><div class="text-center mb-6"><div class="text-6xl">🔗</div><h1 class="text-2xl font-bold mt-2">เชื่อมเครื่องกับร้าน</h1><p class="text-slate-500">ทำครั้งเดียวบนเครื่องนี้</p><p class="text-xs text-emerald-700 mt-1">หลังเชื่อมแล้ว ผู้ใช้เข้าได้ด้วยอีเมล+รหัสผ่าน POS หรือชื่อ+PIN • v6.18.68</p></div>${message?`<div class="${msgClass} border rounded-xl p-3 mb-3 text-sm">${esc(message)}</div>`:''}<form autocomplete="on" onsubmit="event.preventDefault();doSupabaseLogin()"><label class="block font-semibold mb-1">อีเมลเจ้าของร้าน</label><input id="sbEmail" name="email" type="email" value="${esc(saved)}" autocomplete="username" class="w-full border rounded-xl px-4 py-3 mb-3" placeholder="owner@example.com" onkeydown="if(event.key==='Enter')document.getElementById('sbPassword').focus()"><label class="block font-semibold mb-1">รหัสผ่านบัญชีเจ้าของร้าน</label><div class="relative"><input id="sbPassword" name="password" type="password" autocomplete="current-password" class="w-full border rounded-xl pl-4 pr-12 py-3"><button type="button" onclick="toggleSupabasePassword('sbPassword',this)" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xl">👁️</button></div><label class="flex items-center gap-2 mt-3 text-sm"><input id="sbRememberEmail" type="checkbox" checked> จำอีเมลบนเครื่องนี้</label><button id="sbLoginBtn" type="submit" class="w-full mt-4 rounded-xl py-3 bg-emerald-600 text-white font-bold text-lg">เชื่อมเครื่องนี้กับร้าน</button></form>${canUseOfflinePinAccess()?`<button type="button" onclick="enterOfflinePinMode('เข้าใช้งานจากข้อมูลที่บันทึกไว้ในเครื่อง')" class="w-full mt-2 rounded-xl py-3 bg-indigo-50 border border-indigo-300 text-indigo-900 font-bold">📴 เข้า POS ด้วยบัญชีผู้ใช้ / PIN ออฟไลน์</button>`:''}<button type="button" onclick="supabaseForgotPasswordScreen()" class="w-full mt-2 rounded-xl py-3 bg-amber-50 border border-amber-300 text-amber-900 font-bold">🔑 ลืมรหัสผ่านเจ้าของร้าน?</button><div class="mt-4 rounded-xl bg-sky-50 border border-sky-200 p-3 text-sm text-sky-900"><b>ง่ายแบบหน้าร้าน:</b> บัญชี Supabase ใช้เฉพาะตอนเชื่อมเครื่องครั้งแรก หลังเชื่อมสำเร็จ ผู้ใช้เข้า POS ด้วยอีเมล+รหัสผ่าน POS หรือชื่อ+PIN ได้</div></div></div>`;
   setTimeout(()=>document.getElementById(saved?'sbPassword':'sbEmail')?.focus(),30)
 }
 function supabaseSignupScreen(message='',kind='error'){
@@ -981,7 +981,7 @@ function simplePinLoginScreen(message='',kind='error'){
   const msgClass=kind==='success'?'bg-emerald-50 border-emerald-200 text-emerald-700':'bg-red-50 border-red-200 text-red-700';
   const savedEmail=rememberedPosLoginEmail(),emailReady=users.some(u=>normalizePosUserEmail(u.email)&&u.passwordHash);
   app.innerHTML=`<div class="min-h-screen flex items-center justify-center p-4" style="background:${state.config.background_color}"><div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-7">
-    <div class="text-center mb-5"><div class="text-6xl">🛒</div><h1 class="text-2xl font-bold mt-2">${esc(state.config.store_name)}</h1><p class="text-slate-500">เข้าสู่ระบบ Rattana POS</p><p class="text-xs text-emerald-700 mt-1">${supabaseSession?.user?'🟢 เครื่องเชื่อมร้านแล้ว':'🟡 โหมดข้อมูลในเครื่อง'} • v6.18.66</p></div>
+    <div class="text-center mb-5"><div class="text-6xl">🛒</div><h1 class="text-2xl font-bold mt-2">${esc(state.config.store_name)}</h1><p class="text-slate-500">เข้าสู่ระบบ Rattana POS</p><p class="text-xs text-emerald-700 mt-1">${supabaseSession?.user?'🟢 เครื่องเชื่อมร้านแล้ว':'🟡 โหมดข้อมูลในเครื่อง'} • v6.18.68</p></div>
     ${message?`<div class="${msgClass} border rounded-xl p-3 mb-3 text-sm">${esc(message)}</div>`:''}
     <div class="flex gap-2 mb-4">
       <button id="posEmailModeBtn" onclick="setPosLoginMode('email')" class="flex-1 rounded-xl py-2.5 font-bold border">📧 อีเมล + รหัสผ่าน</button>
@@ -1992,22 +1992,69 @@ function printReceipt(id){if(!requirePermission('sell','ไม่มีสิท
 function safePromptPayImage(v){return /^data:image\/(png|jpe?g|webp);base64,/i.test(String(v||''))?String(v):''}
 function paymentVoiceEnabled(){return state.settings.paymentVoiceEnabled!==false}
 let lastPaymentDueVoice={amount:null,at:0};
+function thaiSpeechVoice(){
+  try{
+    const voices=window.speechSynthesis?.getVoices?.()||[];
+    return voices.find(v=>/^th[-_]TH$/i.test(String(v.lang||'')))
+      ||voices.find(v=>/^th\b/i.test(String(v.lang||'')))
+      ||voices.find(v=>/thai|ไทย/i.test(String(v.name||'')))
+      ||null
+  }catch(e){return null}
+}
+function thaiIntegerWords(value){
+  let num=Math.max(0,Math.trunc(Number(value)||0));
+  if(num===0)return 'ศูนย์';
+  const digit=['ศูนย์','หนึ่ง','สอง','สาม','สี่','ห้า','หก','เจ็ด','แปด','เก้า'];
+  const pos=['','สิบ','ร้อย','พัน','หมื่น','แสน'];
+  function underMillion(n){
+    const s=String(Math.trunc(n)).padStart(6,'0');let out='';
+    for(let i=0;i<6;i++){
+      const d=Number(s[i]);if(!d)continue;
+      const p=5-i;
+      if(p===1){
+        if(d===1)out+='สิบ';
+        else if(d===2)out+='ยี่สิบ';
+        else out+=digit[d]+'สิบ';
+      }else if(p===0){
+        if(d===1&&out)out+='เอ็ด';
+        else out+=digit[d];
+      }else out+=digit[d]+pos[p]
+    }
+    return out
+  }
+  if(num<1000000)return underMillion(num);
+  const high=Math.floor(num/1000000),low=num%1000000;
+  return thaiIntegerWords(high)+'ล้าน'+(low?underMillion(low):'')
+}
+function thaiBahtWords(value){
+  const satangTotal=Math.max(0,Math.round((Number(value)||0)*100));
+  const baht=Math.floor(satangTotal/100),satang=satangTotal%100;
+  return `${thaiIntegerWords(baht)}บาท${satang?thaiIntegerWords(satang)+'สตางค์':''}`
+}
 function speakPaymentVoice(text,delay=0){
   if(!paymentVoiceEnabled()||!('speechSynthesis' in window))return;
-  const run=()=>{try{window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='th-TH';u.rate=.92;u.pitch=1.02;u.volume=1;window.speechSynthesis.speak(u)}catch(e){}};
-  if(delay>0)setTimeout(run,delay);else run();
+  const run=()=>{
+    try{
+      window.speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(String(text||''));
+      u.lang='th-TH';
+      const voice=thaiSpeechVoice();if(voice)u.voice=voice;
+      u.rate=.9;u.pitch=1;u.volume=1;
+      window.speechSynthesis.speak(u)
+    }catch(e){}
+  };
+  if(delay>0)setTimeout(run,delay);else run()
 }
 function announcePaymentDue(total){
   const value=Math.max(0,n(total,0)),now=Date.now();
   if(lastPaymentDueVoice.amount===value&&now-lastPaymentDueVoice.at<10000)return;
   lastPaymentDueVoice={amount:value,at:now};
-  const amount=value.toLocaleString('th-TH',{minimumFractionDigits:0,maximumFractionDigits:2});
-  speakPaymentVoice(`มียอดต้องชำระ ${amount} บาท`);
+  speakPaymentVoice(`ยอดที่ต้องชำระ ${thaiBahtWords(value)}`)
 }
 function announcePaymentThanks(delay=0){speakPaymentVoice('ขอบคุณครับ',delay)}
 function openPaymentVoiceSettings(){
   if(!hasPermission('systemSettings'))return toast('ไม่มีสิทธิ์ตั้งค่าระบบ',true);
-  modal(`<div class="bg-white rounded-2xl p-6 max-w-lg mx-auto"><div class="flex justify-between items-center gap-3"><div><h3 class="text-2xl font-bold">🔊 เสียงแจ้งยอดชำระ</h3><p class="text-sm text-slate-500 mt-1">ก่อนชำระ ระบบพูด “มียอดต้องชำระ … บาท” และหลังรับเงินสด/QR สำเร็จพูด “ขอบคุณครับ”</p></div><button onclick="closeModal(this);openSettings()" class="text-3xl">×</button></div><label class="flex items-center gap-3 border rounded-xl p-4 mt-5 bg-slate-50"><input id="paymentVoiceEnabled" type="checkbox" class="w-6 h-6" ${paymentVoiceEnabled()?'checked':''}><span><b>เปิดใช้งานเสียงก่อนและหลังชำระ</b><br><small class="text-slate-500">ใช้กับเงินสดและ QR • ปิดได้เมื่อต้องการใช้งานแบบเงียบ</small></span></label><div class="grid grid-cols-2 gap-2 mt-5"><button onclick="closeModal(this);openSettings()" class="bg-slate-200 rounded-xl p-3 font-bold">กลับ</button><button onclick="savePaymentVoiceSettings(this)" class="text-white rounded-xl p-3 font-bold" style="background:${state.config.primary_action_color}">บันทึก</button></div></div>`);
+  modal(`<div class="bg-white rounded-2xl p-6 max-w-lg mx-auto"><div class="flex justify-between items-center gap-3"><div><h3 class="text-2xl font-bold">🔊 เสียงแจ้งยอดชำระภาษาไทย</h3><p class="text-sm text-slate-500 mt-1">บังคับใช้เสียงภาษาไทย และอ่านยอดเป็นคำไทย เช่น “ยอดที่ต้องชำระ หนึ่งร้อยยี่สิบบาทห้าสิบสตางค์” หลังเงินสด/QR สำเร็จพูด “ขอบคุณครับ”</p></div><button onclick="closeModal(this);openSettings()" class="text-3xl">×</button></div><label class="flex items-center gap-3 border rounded-xl p-4 mt-5 bg-slate-50"><input id="paymentVoiceEnabled" type="checkbox" class="w-6 h-6" ${paymentVoiceEnabled()?'checked':''}><span><b>เปิดใช้งานเสียงก่อนและหลังชำระ</b><br><small class="text-slate-500">ใช้กับเงินสดและ QR • ปิดได้เมื่อต้องการใช้งานแบบเงียบ</small></span></label><button onclick="speakPaymentVoice('ทดสอบเสียงภาษาไทย ยอดที่ต้องชำระ หนึ่งร้อยยี่สิบบาทห้าสิบสตางค์')" class="w-full mt-4 bg-sky-50 border border-sky-200 text-sky-800 rounded-xl p-3 font-bold">🔊 ทดสอบเสียงภาษาไทย</button><div class="grid grid-cols-2 gap-2 mt-3"><button onclick="closeModal(this);openSettings()" class="bg-slate-200 rounded-xl p-3 font-bold">กลับ</button><button onclick="savePaymentVoiceSettings(this)" class="text-white rounded-xl p-3 font-bold" style="background:${state.config.primary_action_color}">บันทึก</button></div></div>`);
 }
 function savePaymentVoiceSettings(btn){
   state.settings.paymentVoiceEnabled=!!document.getElementById('paymentVoiceEnabled')?.checked;
@@ -2904,8 +2951,8 @@ function renderDashboard(){
   return `<div class="space-y-4"><section class="bg-white rounded-2xl p-5 shadow"><div class="flex flex-wrap justify-between gap-3 items-center"><div><p class="text-sm text-slate-500">เข้าสู่ระบบสำเร็จ</p><h1 class="text-2xl font-bold">สวัสดี ${esc(currentUser?.name||'ผู้ใช้')} 👋</h1><p class="text-slate-500">${esc(state.config.store_name)} • ${roleName(currentUser?.role)}<br><span class="text-indigo-500 text-xs">📐 ${deviceSummary()}</span></p></div><button onclick="startSale()" class="px-5 py-3 rounded-xl text-white font-bold" style="background:${state.config.primary_action_color}">🛒 เริ่มขายสินค้า</button></div></section>${visibleGroups.map(g=>`<details data-home-group data-auto-accordion="home" class="home-group"><summary class="px-4 py-3 ${toneClass[g.tone]||'bg-slate-50 border-slate-200'}"><div class="flex items-center gap-3"><div class="text-3xl">${g.icon}</div><div class="flex-1 min-w-0"><div class="flex flex-wrap items-center gap-2"><h2 class="text-lg font-black text-slate-800">${g.title}</h2><span class="text-xs font-bold bg-white/80 border rounded-full px-2 py-1">${g.cards.length} เมนู</span></div><p class="text-xs text-slate-500">${g.desc}</p></div><div class="home-group-chevron text-xl text-slate-500">⌄</div></div></summary><div class="p-3 grid sm:grid-cols-2 xl:grid-cols-3 gap-3 border-t border-slate-100">${g.cards.map(c=>`<button onclick="${c.onclick}" class="bg-white border border-slate-200 rounded-xl p-4 text-left hover:border-slate-300 hover:shadow-md transition min-h-[112px] flex flex-col"><div class="text-3xl leading-none">${c.icon}</div><div class="font-bold text-base mt-2">${c.title}</div><div class="text-sm text-slate-500 mt-1 leading-snug">${c.desc}</div></button>`).join('')}</div></details>`).join('')}</div>`
 }
 
-function pickerProductCard(p){const promo=productPromoStatus(p),price=effectiveProductPrice(p),units=normalizeProductUnits(p);return `<div class="text-left p-3 border rounded-lg bg-white hover:bg-slate-50 ${promo.active?'ring-2 ring-rose-200':''}"><button data-pid="${p.id}" onclick="addToCart('${p.id}','base');closeModal(this)" class="w-full text-left"><div class="h-24 rounded-lg bg-slate-100 overflow-hidden flex items-center justify-center mb-2">${safeProductImage(p.image)?`<img src="${safeProductImage(p.image)}" class="w-full h-full object-cover">`:'<span class="text-4xl">🛍️</span>'}</div><div class="flex justify-between gap-2"><b>${esc(p.name)}</b>${promo.active?'<span class="text-xs bg-rose-100 text-rose-700 rounded px-2 py-1">🔥 โปร</span>':''}</div><div class="text-xs text-slate-500">${esc(p.barcode||p.id)} • ${esc(p.category||'ทั่วไป')} • ${esc(p.unitName||'ชิ้น')}</div>${p.keywords?`<div class="text-[11px] text-indigo-500 truncate">${esc(p.keywords)}</div>`:''}<div class="text-xs text-slate-500">คงเหลือ ${p.stock} ${esc(p.unitName||'ชิ้น')}</div>${promo.active?`<div><span class="text-xs text-slate-400 line-through">${money(p.price)}</span> <span class="font-black text-rose-600">${money(price)}</span></div>`:`<div class="font-bold text-emerald-600">${money(p.price)}</div>`}</button>${units.length?`<div class="grid grid-cols-2 gap-1 mt-2">${units.map(u=>`<button onclick="addToCart('${p.id}','${u.id}');closeModal(this)" class="text-xs rounded bg-indigo-50 p-2 text-left"><b>${esc(u.name)}</b> = ${u.factor} ${esc(p.unitName||'ชิ้น')}<br>${money(u.price)}</button>`).join('')}</div>`:''}</div>`}
-function openProductPicker(){const list=smartProductResults('',true),rows=list.map(p=>pickerProductCard(p)).join('');modal(`<div class="bg-slate-100 rounded-xl p-4 max-w-5xl mx-auto"><div class="flex justify-between items-center mb-3"><div><h3 class="text-xl font-bold">🔎 ค้นสินค้าแบบฉลาด</h3><p class="text-xs text-slate-500">ค้นจากชื่อ บาร์โค้ด หมวดหมู่ คำค้น หรือผู้ขายสินค้า</p></div><button onclick="closeModal(this)" class="text-3xl">×</button></div><input id="smartPickerSearch" class="w-full border-2 border-indigo-200 rounded-lg p-3 mb-3 text-lg" placeholder="พิมพ์ชื่อ / บาร์โค้ด / คำค้น / ผู้ขาย" oninput="filterPicker(this.value)" autofocus><div id="pickerRows" class="grid grid-cols-2 md:grid-cols-4 gap-2 max-h-[65vh] overflow-auto">${rows||'<div class="col-span-full text-center py-12">ยังไม่มีสินค้า</div>'}</div></div>`);setTimeout(()=>document.getElementById('smartPickerSearch')?.focus(),30)}
+function pickerProductCard(p){const promo=productPromoStatus(p),price=effectiveProductPrice(p),units=normalizeProductUnits(p);return `<div class="text-left p-3 border rounded-lg bg-white hover:bg-slate-50 ${promo.active?'ring-2 ring-rose-200':''}"><button data-pid="${p.id}" onclick="addToCart('${p.id}','base');closeModal(this)" class="w-full text-left"><div class="h-36 sm:h-40 rounded-lg bg-white border border-slate-100 overflow-hidden flex items-center justify-center mb-2 p-2">${safeProductImage(p.image)?`<img src="${safeProductImage(p.image)}" class="w-full h-full object-contain object-center" loading="lazy">`:'<span class="text-5xl">🛍️</span>'}</div><div class="flex justify-between gap-2"><b>${esc(p.name)}</b>${promo.active?'<span class="text-xs bg-rose-100 text-rose-700 rounded px-2 py-1">🔥 โปร</span>':''}</div><div class="text-xs text-slate-500">${esc(p.barcode||p.id)} • ${esc(p.category||'ทั่วไป')} • ${esc(p.unitName||'ชิ้น')}</div>${p.keywords?`<div class="text-[11px] text-indigo-500 truncate">${esc(p.keywords)}</div>`:''}<div class="text-xs text-slate-500">คงเหลือ ${p.stock} ${esc(p.unitName||'ชิ้น')}</div>${promo.active?`<div><span class="text-xs text-slate-400 line-through">${money(p.price)}</span> <span class="font-black text-rose-600">${money(price)}</span></div>`:`<div class="font-bold text-emerald-600">${money(p.price)}</div>`}</button>${units.length?`<div class="grid grid-cols-2 gap-1 mt-2">${units.map(u=>`<button onclick="addToCart('${p.id}','${u.id}');closeModal(this)" class="text-xs rounded bg-indigo-50 p-2 text-left"><b>${esc(u.name)}</b> = ${u.factor} ${esc(p.unitName||'ชิ้น')}<br>${money(u.price)}</button>`).join('')}</div>`:''}</div>`}
+function openProductPicker(){const list=smartProductResults('',true),rows=list.map(p=>pickerProductCard(p)).join('');modal(`<div class="bg-slate-100 rounded-xl p-4 max-w-5xl mx-auto"><div class="flex justify-between items-center mb-3"><div><h3 class="text-xl font-bold">🔎 ค้นสินค้าแบบฉลาด</h3><p class="text-xs text-slate-500">ค้นจากชื่อ บาร์โค้ด หมวดหมู่ คำค้น หรือผู้ขายสินค้า</p></div><button onclick="closeModal(this)" class="text-3xl">×</button></div><input id="smartPickerSearch" class="w-full border-2 border-indigo-200 rounded-lg p-3 mb-3 text-lg" placeholder="พิมพ์ชื่อ / บาร์โค้ด / คำค้น / ผู้ขาย" oninput="filterPicker(this.value)" autofocus><div id="pickerRows" class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 max-h-[68vh] overflow-auto pr-1">${rows||'<div class="col-span-full text-center py-12">ยังไม่มีสินค้า</div>'}</div></div>`);setTimeout(()=>document.getElementById('smartPickerSearch')?.focus(),30)}
 function filterPicker(q){const box=document.getElementById('pickerRows');if(!box)return;const rows=smartProductResults(q,true);box.innerHTML=rows.length?rows.map(p=>pickerProductCard(p)).join(''):'<div class="col-span-full text-center py-12 text-slate-400">ไม่พบสินค้า • ลองพิมพ์คำสั้นลง หรือค้นด้วยบาร์โค้ด/หมวดหมู่</div>'}
 function posKey(k){const input=document.getElementById('classicBarcode');if(!input)return;if(k==='C'){input.value='';return}if(k==='DEL'){input.value=input.value.slice(0,-1);return}if(k==='OK'){const code=input.value.trim();if(code){clearTimeout(classicBarcodeTimer);classicBarcodeCycle++;processBarcode(code);input.value='';setTimeout(()=>focusClassicBarcode(),30)}else if(cart.length)openPaymentPopup();return}input.value+=k;input.focus()}
 function updateCashDisplay(){
