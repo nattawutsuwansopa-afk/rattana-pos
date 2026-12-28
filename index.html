@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rattana POS">
-  <title>Rattana POS - Smart Search Product Fit v6.18.68</title>
+  <title>Rattana POS - Winmax Button Fit v6.18.69</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -258,6 +258,18 @@
       .pos-sidekeys{gap:3px!important}
       .pos-sidekeys button{height:31px!important;min-height:31px!important;font-size:12px!important}
     }
+
+/* Winmax: equal columns, readable labels, no horizontal clipping. */
+@media(min-width:901px){
+.pos-actions{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;align-items:stretch;box-sizing:border-box!important;padding:4px!important;gap:4px!important;overflow-x:hidden!important;overflow-y:auto!important;scrollbar-width:thin}
+.pos-actions>.pos-action{width:100%;min-width:0;height:auto!important;min-height:54px!important;padding:3px 2px!important;box-sizing:border-box;display:block;font-size:13px!important;font-weight:800;line-height:1.15!important;overflow:visible;overflow-wrap:anywhere;text-shadow:0 1px 2px #222}
+.pos-actions>.pos-action .ico{font-size:18px!important;line-height:1!important;margin:0 0 2px!important}
+.pos-actions>.pos-action small{font-size:11px!important;line-height:1.1!important}
+.pos-actions>.pos-keyzone,.pos-actions>.pos-sidekeys{grid-column:1/-1;min-width:0;width:100%;box-sizing:border-box;margin:0!important;padding-top:2px!important}
+.pos-keypad{grid-template-columns:repeat(4,minmax(0,1fr));gap:4px!important}
+.pos-keypad button{min-width:0;width:100%;box-sizing:border-box;font-weight:800}
+.pos-sidekeys button{width:100%;font-size:14px!important;font-weight:800}
+}
 </style>
 </head>
 <body class="min-h-full">
@@ -728,7 +740,7 @@ function isSupabaseRecoveryUrl(){const a=parseSupabaseAuthUrl();return a.type===
 function cleanSupabaseRecoveryUrl(){localStorage.removeItem(SUPABASE_RECOVERY_PENDING_KEY);try{history.replaceState(null,'',location.pathname)}catch(_){} }
 function supabaseLoginScreen(message='',kind='error'){
   supabaseRecoveryMode=false;supabaseBootDone=true;const app=document.getElementById('app'),msgClass=kind==='success'?'bg-emerald-50 border-emerald-200 text-emerald-700':'bg-red-50 border-red-200 text-red-700',saved=rememberedSupabaseEmail();
-  app.innerHTML=`<div class="min-h-screen flex items-center justify-center p-4" style="background:${state.config.background_color}"><div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-7"><div class="text-center mb-6"><div class="text-6xl">🔗</div><h1 class="text-2xl font-bold mt-2">เชื่อมเครื่องกับร้าน</h1><p class="text-slate-500">ทำครั้งเดียวบนเครื่องนี้</p><p class="text-xs text-emerald-700 mt-1">หลังเชื่อมแล้ว ผู้ใช้เข้าได้ด้วยอีเมล+รหัสผ่าน POS หรือชื่อ+PIN • v6.18.68</p></div>${message?`<div class="${msgClass} border rounded-xl p-3 mb-3 text-sm">${esc(message)}</div>`:''}<form autocomplete="on" onsubmit="event.preventDefault();doSupabaseLogin()"><label class="block font-semibold mb-1">อีเมลเจ้าของร้าน</label><input id="sbEmail" name="email" type="email" value="${esc(saved)}" autocomplete="username" class="w-full border rounded-xl px-4 py-3 mb-3" placeholder="owner@example.com" onkeydown="if(event.key==='Enter')document.getElementById('sbPassword').focus()"><label class="block font-semibold mb-1">รหัสผ่านบัญชีเจ้าของร้าน</label><div class="relative"><input id="sbPassword" name="password" type="password" autocomplete="current-password" class="w-full border rounded-xl pl-4 pr-12 py-3"><button type="button" onclick="toggleSupabasePassword('sbPassword',this)" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xl">👁️</button></div><label class="flex items-center gap-2 mt-3 text-sm"><input id="sbRememberEmail" type="checkbox" checked> จำอีเมลบนเครื่องนี้</label><button id="sbLoginBtn" type="submit" class="w-full mt-4 rounded-xl py-3 bg-emerald-600 text-white font-bold text-lg">เชื่อมเครื่องนี้กับร้าน</button></form>${canUseOfflinePinAccess()?`<button type="button" onclick="enterOfflinePinMode('เข้าใช้งานจากข้อมูลที่บันทึกไว้ในเครื่อง')" class="w-full mt-2 rounded-xl py-3 bg-indigo-50 border border-indigo-300 text-indigo-900 font-bold">📴 เข้า POS ด้วยบัญชีผู้ใช้ / PIN ออฟไลน์</button>`:''}<button type="button" onclick="supabaseForgotPasswordScreen()" class="w-full mt-2 rounded-xl py-3 bg-amber-50 border border-amber-300 text-amber-900 font-bold">🔑 ลืมรหัสผ่านเจ้าของร้าน?</button><div class="mt-4 rounded-xl bg-sky-50 border border-sky-200 p-3 text-sm text-sky-900"><b>ง่ายแบบหน้าร้าน:</b> บัญชี Supabase ใช้เฉพาะตอนเชื่อมเครื่องครั้งแรก หลังเชื่อมสำเร็จ ผู้ใช้เข้า POS ด้วยอีเมล+รหัสผ่าน POS หรือชื่อ+PIN ได้</div></div></div>`;
+  app.innerHTML=`<div class="min-h-screen flex items-center justify-center p-4" style="background:${state.config.background_color}"><div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-7"><div class="text-center mb-6"><div class="text-6xl">🔗</div><h1 class="text-2xl font-bold mt-2">เชื่อมเครื่องกับร้าน</h1><p class="text-slate-500">ทำครั้งเดียวบนเครื่องนี้</p><p class="text-xs text-emerald-700 mt-1">หลังเชื่อมแล้ว ผู้ใช้เข้าได้ด้วยอีเมล+รหัสผ่าน POS หรือชื่อ+PIN • v6.18.69</p></div>${message?`<div class="${msgClass} border rounded-xl p-3 mb-3 text-sm">${esc(message)}</div>`:''}<form autocomplete="on" onsubmit="event.preventDefault();doSupabaseLogin()"><label class="block font-semibold mb-1">อีเมลเจ้าของร้าน</label><input id="sbEmail" name="email" type="email" value="${esc(saved)}" autocomplete="username" class="w-full border rounded-xl px-4 py-3 mb-3" placeholder="owner@example.com" onkeydown="if(event.key==='Enter')document.getElementById('sbPassword').focus()"><label class="block font-semibold mb-1">รหัสผ่านบัญชีเจ้าของร้าน</label><div class="relative"><input id="sbPassword" name="password" type="password" autocomplete="current-password" class="w-full border rounded-xl pl-4 pr-12 py-3"><button type="button" onclick="toggleSupabasePassword('sbPassword',this)" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xl">👁️</button></div><label class="flex items-center gap-2 mt-3 text-sm"><input id="sbRememberEmail" type="checkbox" checked> จำอีเมลบนเครื่องนี้</label><button id="sbLoginBtn" type="submit" class="w-full mt-4 rounded-xl py-3 bg-emerald-600 text-white font-bold text-lg">เชื่อมเครื่องนี้กับร้าน</button></form>${canUseOfflinePinAccess()?`<button type="button" onclick="enterOfflinePinMode('เข้าใช้งานจากข้อมูลที่บันทึกไว้ในเครื่อง')" class="w-full mt-2 rounded-xl py-3 bg-indigo-50 border border-indigo-300 text-indigo-900 font-bold">📴 เข้า POS ด้วยบัญชีผู้ใช้ / PIN ออฟไลน์</button>`:''}<button type="button" onclick="supabaseForgotPasswordScreen()" class="w-full mt-2 rounded-xl py-3 bg-amber-50 border border-amber-300 text-amber-900 font-bold">🔑 ลืมรหัสผ่านเจ้าของร้าน?</button><div class="mt-4 rounded-xl bg-sky-50 border border-sky-200 p-3 text-sm text-sky-900"><b>ง่ายแบบหน้าร้าน:</b> บัญชี Supabase ใช้เฉพาะตอนเชื่อมเครื่องครั้งแรก หลังเชื่อมสำเร็จ ผู้ใช้เข้า POS ด้วยอีเมล+รหัสผ่าน POS หรือชื่อ+PIN ได้</div></div></div>`;
   setTimeout(()=>document.getElementById(saved?'sbPassword':'sbEmail')?.focus(),30)
 }
 function supabaseSignupScreen(message='',kind='error'){
@@ -981,7 +993,7 @@ function simplePinLoginScreen(message='',kind='error'){
   const msgClass=kind==='success'?'bg-emerald-50 border-emerald-200 text-emerald-700':'bg-red-50 border-red-200 text-red-700';
   const savedEmail=rememberedPosLoginEmail(),emailReady=users.some(u=>normalizePosUserEmail(u.email)&&u.passwordHash);
   app.innerHTML=`<div class="min-h-screen flex items-center justify-center p-4" style="background:${state.config.background_color}"><div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-7">
-    <div class="text-center mb-5"><div class="text-6xl">🛒</div><h1 class="text-2xl font-bold mt-2">${esc(state.config.store_name)}</h1><p class="text-slate-500">เข้าสู่ระบบ Rattana POS</p><p class="text-xs text-emerald-700 mt-1">${supabaseSession?.user?'🟢 เครื่องเชื่อมร้านแล้ว':'🟡 โหมดข้อมูลในเครื่อง'} • v6.18.68</p></div>
+    <div class="text-center mb-5"><div class="text-6xl">🛒</div><h1 class="text-2xl font-bold mt-2">${esc(state.config.store_name)}</h1><p class="text-slate-500">เข้าสู่ระบบ Rattana POS</p><p class="text-xs text-emerald-700 mt-1">${supabaseSession?.user?'🟢 เครื่องเชื่อมร้านแล้ว':'🟡 โหมดข้อมูลในเครื่อง'} • v6.18.69</p></div>
     ${message?`<div class="${msgClass} border rounded-xl p-3 mb-3 text-sm">${esc(message)}</div>`:''}
     <div class="flex gap-2 mb-4">
       <button id="posEmailModeBtn" onclick="setPosLoginMode('email')" class="flex-1 rounded-xl py-2.5 font-bold border">📧 อีเมล + รหัสผ่าน</button>
