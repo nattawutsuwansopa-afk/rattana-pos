@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rattana POS">
-  <title>Rattana POS - Fast Receipt Print v6.18.72</title>
+  <title>Rattana POS - Fast Receipt Print v6.18.73</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -740,7 +740,7 @@ function isSupabaseRecoveryUrl(){const a=parseSupabaseAuthUrl();return a.type===
 function cleanSupabaseRecoveryUrl(){localStorage.removeItem(SUPABASE_RECOVERY_PENDING_KEY);try{history.replaceState(null,'',location.pathname)}catch(_){} }
 function supabaseLoginScreen(message='',kind='error'){
   supabaseRecoveryMode=false;supabaseBootDone=true;const app=document.getElementById('app'),msgClass=kind==='success'?'bg-emerald-50 border-emerald-200 text-emerald-700':'bg-red-50 border-red-200 text-red-700',saved=rememberedSupabaseEmail();
-  app.innerHTML=`<div class="min-h-screen flex items-center justify-center p-4" style="background:${state.config.background_color}"><div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-7"><div class="text-center mb-6"><div class="text-6xl">🔗</div><h1 class="text-2xl font-bold mt-2">เชื่อมเครื่องกับร้าน</h1><p class="text-slate-500">ทำครั้งเดียวบนเครื่องนี้</p><p class="text-xs text-emerald-700 mt-1">หลังเชื่อมแล้ว ผู้ใช้เข้าได้ด้วยอีเมล+รหัสผ่าน POS หรือชื่อ+PIN • v6.18.72</p></div>${message?`<div class="${msgClass} border rounded-xl p-3 mb-3 text-sm">${esc(message)}</div>`:''}<form autocomplete="on" onsubmit="event.preventDefault();doSupabaseLogin()"><label class="block font-semibold mb-1">อีเมลเจ้าของร้าน</label><input id="sbEmail" name="email" type="email" value="${esc(saved)}" autocomplete="username" class="w-full border rounded-xl px-4 py-3 mb-3" placeholder="owner@example.com" onkeydown="if(event.key==='Enter')document.getElementById('sbPassword').focus()"><label class="block font-semibold mb-1">รหัสผ่านบัญชีเจ้าของร้าน</label><div class="relative"><input id="sbPassword" name="password" type="password" autocomplete="current-password" class="w-full border rounded-xl pl-4 pr-12 py-3"><button type="button" onclick="toggleSupabasePassword('sbPassword',this)" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xl">👁️</button></div><label class="flex items-center gap-2 mt-3 text-sm"><input id="sbRememberEmail" type="checkbox" checked> จำอีเมลบนเครื่องนี้</label><button id="sbLoginBtn" type="submit" class="w-full mt-4 rounded-xl py-3 bg-emerald-600 text-white font-bold text-lg">เชื่อมเครื่องนี้กับร้าน</button></form>${canUseOfflinePinAccess()?`<button type="button" onclick="enterOfflinePinMode('เข้าใช้งานจากข้อมูลที่บันทึกไว้ในเครื่อง')" class="w-full mt-2 rounded-xl py-3 bg-indigo-50 border border-indigo-300 text-indigo-900 font-bold">📴 เข้า POS ด้วยบัญชีผู้ใช้ / PIN ออฟไลน์</button>`:''}<button type="button" onclick="supabaseForgotPasswordScreen()" class="w-full mt-2 rounded-xl py-3 bg-amber-50 border border-amber-300 text-amber-900 font-bold">🔑 ลืมรหัสผ่านเจ้าของร้าน?</button><div class="mt-4 rounded-xl bg-sky-50 border border-sky-200 p-3 text-sm text-sky-900"><b>ง่ายแบบหน้าร้าน:</b> บัญชี Supabase ใช้เฉพาะตอนเชื่อมเครื่องครั้งแรก หลังเชื่อมสำเร็จ ผู้ใช้เข้า POS ด้วยอีเมล+รหัสผ่าน POS หรือชื่อ+PIN ได้</div></div></div>`;
+  app.innerHTML=`<div class="min-h-screen flex items-center justify-center p-4" style="background:${state.config.background_color}"><div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-7"><div class="text-center mb-6"><div class="text-6xl">🔗</div><h1 class="text-2xl font-bold mt-2">เชื่อมเครื่องกับร้าน</h1><p class="text-slate-500">ทำครั้งเดียวบนเครื่องนี้</p><p class="text-xs text-emerald-700 mt-1">หลังเชื่อมแล้ว ผู้ใช้เข้าได้ด้วยอีเมล+รหัสผ่าน POS หรือชื่อ+PIN • v6.18.73</p></div>${message?`<div class="${msgClass} border rounded-xl p-3 mb-3 text-sm">${esc(message)}</div>`:''}<form autocomplete="on" onsubmit="event.preventDefault();doSupabaseLogin()"><label class="block font-semibold mb-1">อีเมลเจ้าของร้าน</label><input id="sbEmail" name="email" type="email" value="${esc(saved)}" autocomplete="username" class="w-full border rounded-xl px-4 py-3 mb-3" placeholder="owner@example.com" onkeydown="if(event.key==='Enter')document.getElementById('sbPassword').focus()"><label class="block font-semibold mb-1">รหัสผ่านบัญชีเจ้าของร้าน</label><div class="relative"><input id="sbPassword" name="password" type="password" autocomplete="current-password" class="w-full border rounded-xl pl-4 pr-12 py-3"><button type="button" onclick="toggleSupabasePassword('sbPassword',this)" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xl">👁️</button></div><label class="flex items-center gap-2 mt-3 text-sm"><input id="sbRememberEmail" type="checkbox" checked> จำอีเมลบนเครื่องนี้</label><button id="sbLoginBtn" type="submit" class="w-full mt-4 rounded-xl py-3 bg-emerald-600 text-white font-bold text-lg">เชื่อมเครื่องนี้กับร้าน</button></form>${canUseOfflinePinAccess()?`<button type="button" onclick="enterOfflinePinMode('เข้าใช้งานจากข้อมูลที่บันทึกไว้ในเครื่อง')" class="w-full mt-2 rounded-xl py-3 bg-indigo-50 border border-indigo-300 text-indigo-900 font-bold">📴 เข้า POS ด้วยบัญชีผู้ใช้ / PIN ออฟไลน์</button>`:''}<button type="button" onclick="supabaseForgotPasswordScreen()" class="w-full mt-2 rounded-xl py-3 bg-amber-50 border border-amber-300 text-amber-900 font-bold">🔑 ลืมรหัสผ่านเจ้าของร้าน?</button><div class="mt-4 rounded-xl bg-sky-50 border border-sky-200 p-3 text-sm text-sky-900"><b>ง่ายแบบหน้าร้าน:</b> บัญชี Supabase ใช้เฉพาะตอนเชื่อมเครื่องครั้งแรก หลังเชื่อมสำเร็จ ผู้ใช้เข้า POS ด้วยอีเมล+รหัสผ่าน POS หรือชื่อ+PIN ได้</div></div></div>`;
   setTimeout(()=>document.getElementById(saved?'sbPassword':'sbEmail')?.focus(),30)
 }
 function supabaseSignupScreen(message='',kind='error'){
@@ -922,7 +922,7 @@ function setPosLoginMode(mode){
 }
 async function doPosEmailPasswordLogin(){
   const email=normalizePosUserEmail(document.getElementById('posLoginEmail')?.value),password=document.getElementById('posLoginPassword')?.value||'',remember=!!document.getElementById('posRememberEmail')?.checked;
-  if(!email)return toast('กรอกอีเมลผู้ใช้งาน',true);
+  if(!['cashier','manager','owner'].includes(role)||(role==='owner'&&currentUser?.role!=='owner'))return toast('ไม่มีสิทธิ์กำหนดบทบาทนี้',true);
   if(!password)return toast('กรอกรหัสผ่าน POS',true);
   const u=(state.users||[]).find(x=>x.active!==false&&normalizePosUserEmail(x.email)===email);
   if(!u)return toast('ไม่พบบัญชีอีเมลนี้ใน POS',true);
@@ -952,7 +952,7 @@ function prepareSimplePinUsers(){
     owner={id:String(supabaseSession?.user?.id||uid('u')),name,email:normalizePosUserEmail(supabaseSession?.user?.email),role:'owner',pin:'',active:true,permissions:{}};
     state.users.push(owner)
   }
-  if(supabaseSession?.user?.email&&owner&&owner.role==='owner')owner.email=normalizePosUserEmail(supabaseSession.user.email);
+  // POS email is independent of the linked Supabase account.
   if(!localStorage.getItem(SIMPLE_PIN_READY_KEY)&&owner.id==='u_owner'&&String(owner.pin||'')==='1234')owner.pin='';
   if(!localStorage.getItem(SIMPLE_PIN_USERS_SYNCED_KEY)){
     const now=new Date().toISOString();for(const u of (state.users||[])){if(u?.id)queueSupabaseChange('users',u.id,'update',now)}
@@ -993,7 +993,7 @@ function simplePinLoginScreen(message='',kind='error'){
   const msgClass=kind==='success'?'bg-emerald-50 border-emerald-200 text-emerald-700':'bg-red-50 border-red-200 text-red-700';
   const savedEmail=rememberedPosLoginEmail(),emailReady=users.some(u=>normalizePosUserEmail(u.email)&&u.passwordHash);
   app.innerHTML=`<div class="min-h-screen flex items-center justify-center p-4" style="background:${state.config.background_color}"><div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-7">
-    <div class="text-center mb-5"><div class="text-6xl">🛒</div><h1 class="text-2xl font-bold mt-2">${esc(state.config.store_name)}</h1><p class="text-slate-500">เข้าสู่ระบบ Rattana POS</p><p class="text-xs text-emerald-700 mt-1">${supabaseSession?.user?'🟢 เครื่องเชื่อมร้านแล้ว':'🟡 โหมดข้อมูลในเครื่อง'} • v6.18.72</p></div>
+    <div class="text-center mb-5"><div class="text-6xl">🛒</div><h1 class="text-2xl font-bold mt-2">${esc(state.config.store_name)}</h1><p class="text-slate-500">เข้าสู่ระบบ Rattana POS</p><p class="text-xs text-emerald-700 mt-1">${supabaseSession?.user?'🟢 เครื่องเชื่อมร้านแล้ว':'🟡 โหมดข้อมูลในเครื่อง'} • v6.18.73</p></div>
     ${message?`<div class="${msgClass} border rounded-xl p-3 mb-3 text-sm">${esc(message)}</div>`:''}
     <div class="flex gap-2 mb-4">
       <button id="posEmailModeBtn" onclick="setPosLoginMode('email')" class="flex-1 rounded-xl py-2.5 font-bold border">📧 อีเมล + รหัสผ่าน</button>
@@ -1355,8 +1355,9 @@ function posUserEmailExists(email,exceptId=''){
   const e=normalizePosUserEmail(email);if(!e)return false;
   return (state.users||[]).some(u=>String(u.id)!==String(exceptId)&&normalizePosUserEmail(u.email)===e)
 }
+function ownerAccountProtected(u){return u.role==='owner'&&!state.users.some(x=>String(x.id)!==String(u.id)&&x.role==='owner'&&x.active!==false&&(/^[0-9]{4,6}$/.test(String(x.pin||''))||x.passwordHash))}
 function canDeletePosUser(u){
-  if(!u||u.role==='owner')return false;
+  if(!u||currentUser?.role!=='owner'||ownerAccountProtected(u))return false;
   if(currentUser&&String(currentUser.id)===String(u.id))return false;
   return true
 }
@@ -1411,46 +1412,48 @@ function addUser(){
     <h3 class="text-xl font-bold mb-4">➕ เพิ่มผู้ใช้งาน</h3>
     <label class="block text-sm font-semibold mb-1">ชื่อผู้ใช้งาน</label><input id="uName" placeholder="เช่น เจ, นัท, แคชเชียร์ 1" class="w-full border rounded-lg p-3 mb-3">
     <label class="block text-sm font-semibold mb-1">อีเมลผู้ใช้งาน</label><input id="uEmail" type="email" autocomplete="off" placeholder="staff@example.com" class="w-full border rounded-lg p-3 mb-3">
-    <label class="block text-sm font-semibold mb-1">สิทธิ์</label><select id="uRole" class="w-full border rounded-lg p-3 mb-3"><option value="cashier">แคชเชียร์</option><option value="manager">ผู้จัดการ</option></select>
+    <label class="block text-sm font-semibold mb-1">สิทธิ์</label><select id="uRole" class="w-full border rounded-lg p-3 mb-3"><option value="cashier">แคชเชียร์</option><option value="manager">ผู้จัดการ</option>${canSetPassword?'<option value="owner">เจ้าของร้าน</option>':''}</select>
     ${canSetPassword?`<label class="block text-sm font-semibold mb-1">รหัสผ่าน POS <span class="text-slate-400">(อย่างน้อย 8 ตัว)</span></label><div class="relative mb-3"><input id="uPassword" type="password" autocomplete="new-password" placeholder="รหัสผ่าน POS" class="w-full border rounded-lg p-3 pr-12"><button type="button" onclick="toggleSupabasePassword('uPassword',this)" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xl">👁️</button></div><label class="block text-sm font-semibold mb-1">ยืนยันรหัสผ่าน POS</label><input id="uPassword2" type="password" autocomplete="new-password" placeholder="พิมพ์รหัสเดิมอีกครั้ง" class="w-full border rounded-lg p-3 mb-3">`:''}
     <label class="block text-sm font-semibold mb-1">PIN 4–6 หลัก</label><div class="relative mb-4"><input id="uPin" maxlength="6" placeholder="เช่น 1234" class="w-full border rounded-lg p-3 pr-12 text-center text-2xl tracking-widest" inputmode="numeric" type="password"><button type="button" onclick="toggleSupabasePassword('uPin',this)" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xl">👁️</button></div>
-    <div class="rounded-lg bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 mb-4">บัญชี <b>Owner</b> มาจากบัญชีเจ้าของร้านที่เชื่อม Supabase เท่านั้น</div>
+    <div class="rounded-lg bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 mb-4">สิทธิ์ Owner ใน POS แยกจากบัญชีเชื่อมเครื่อง Supabase</div>
     <div class="flex gap-2"><button onclick="closeModal(this)" class="flex-1 bg-slate-200 rounded-lg p-3">ยกเลิก</button><button onclick="saveNewUser(this)" class="flex-1 text-white rounded-lg p-3 font-bold" style="background:${state.config.primary_action_color}">บันทึก</button></div>
   </div>`)
 }
 async function saveNewUser(btn){
   if(!requirePermission('manageUsers','ไม่มีสิทธิ์จัดการผู้ใช้'))return;
   const name=document.getElementById('uName')?.value.trim()||'',email=normalizePosUserEmail(document.getElementById('uEmail')?.value),role=document.getElementById('uRole')?.value||'cashier',pin=document.getElementById('uPin')?.value.trim()||'',password=document.getElementById('uPassword')?.value||'',password2=document.getElementById('uPassword2')?.value||'';
-  if(!name)return toast('กรอกชื่อผู้ใช้งาน',true);if(!email)return toast('กรอกอีเมลผู้ใช้งาน',true);if(!isValidPosUserEmail(email))return toast('รูปแบบอีเมลไม่ถูกต้อง',true);if(posUserEmailExists(email))return toast('อีเมลนี้ถูกใช้กับผู้ใช้งานคนอื่นแล้ว',true);if(!/^[0-9]{4,6}$/.test(pin))return toast('PIN ต้องเป็นตัวเลข 4–6 หลัก',true);
-  if(currentUser?.role==='owner'){if(password.length<8)return toast('รหัสผ่าน POS ต้องมีอย่างน้อย 8 ตัวอักษร',true);if(password!==password2)return toast('ยืนยันรหัสผ่าน POS ไม่ตรงกัน',true)}
+  if(!name)return toast('กรอกชื่อผู้ใช้งาน',true);if(!isValidPosUserEmail(email))return toast('รูปแบบอีเมลไม่ถูกต้อง',true);if(posUserEmailExists(email))return toast('อีเมลนี้ถูกใช้กับผู้ใช้งานคนอื่นแล้ว',true);if(!/^[0-9]{4,6}$/.test(pin))return toast('PIN ต้องเป็นตัวเลข 4–6 หลัก',true);
+  if(password||password2){if(currentUser?.role!=='owner')return toast('ไม่มีสิทธิ์ตั้งรหัสผ่าน',true);if(password.length<8)return toast('รหัสผ่าน POS ต้องมีอย่างน้อย 8 ตัวอักษร',true);if(password!==password2)return toast('ยืนยันรหัสผ่าน POS ไม่ตรงกัน',true)}
   const newUser={id:uid('u'),name,email,role,pin,active:true,permissions:{}};
   try{
-    if(currentUser?.role==='owner')await setPosUserPassword(newUser,password);
+    if(password)await setPosUserPassword(newUser,password);
     state.users.push(newUser);audit('user_create',`${name} • ${email} • ${roleName(role)} • มีรหัสผ่าน POS`,'user',newUser.id);saveState();closeModal(btn);setTimeout(()=>{refreshUsersAdminPage();toast('เพิ่มผู้ใช้งานแล้ว')},0)
   }catch(e){toast(String(e?.message||'เพิ่มผู้ใช้ไม่สำเร็จ'),true)}
 }
 function editUser(id){
-  const u=state.users.find(x=>x.id===id);if(!u)return;const ownerView=currentUser?.role==='owner',currentPin=ownerView?String(u.pin||''):'';
+  if(!requirePermission('manageUsers','ไม่มีสิทธิ์จัดการผู้ใช้'))return;const u=state.users.find(x=>x.id===id);if(!u)return;if(u.role==='owner'&&currentUser?.role!=='owner')return toast('เฉพาะ Owner',true);const ownerView=currentUser?.role==='owner',currentPin=ownerView?String(u.pin||''):'';
   modal(`<div class="bg-white rounded-2xl p-6 max-w-md mx-auto">
     <h3 class="text-xl font-bold mb-4">✏️ แก้ไข ${esc(u.name)}</h3>
     <label class="block text-sm font-semibold mb-1">ชื่อผู้ใช้งาน</label><input id="euName" value="${esc(u.name||'')}" class="w-full border rounded-lg p-3 mb-3">
     <label class="block text-sm font-semibold mb-1">อีเมลผู้ใช้งาน</label><input id="euEmail" type="email" autocomplete="off" value="${esc(normalizePosUserEmail(u.email))}" placeholder="staff@example.com" class="w-full border rounded-lg p-3 mb-3">
-    <label class="block text-sm font-semibold mb-1">สิทธิ์</label><select id="euRole" class="w-full border rounded-lg p-3 mb-3" ${u.role==='owner'?'disabled':''}><option value="cashier" ${u.role==='cashier'?'selected':''}>แคชเชียร์</option><option value="manager" ${u.role==='manager'?'selected':''}>ผู้จัดการ</option>${u.role==='owner'?'<option value="owner" selected>เจ้าของร้าน</option>':''}</select>
+    <label class="block text-sm font-semibold mb-1">สิทธิ์</label><select id="euRole" class="w-full border rounded-lg p-3 mb-3" ${ownerAccountProtected(u)||String(u.id)===String(currentUser?.id)?'disabled':''}><option value="cashier" ${u.role==='cashier'?'selected':''}>แคชเชียร์</option><option value="manager" ${u.role==='manager'?'selected':''}>ผู้จัดการ</option>${ownerView?`<option value="owner" ${u.role==='owner'?'selected':''}>เจ้าของร้าน</option>`:''}</select>
     ${ownerView?`<div class="rounded-xl border p-3 mb-3 ${u.passwordHash?'bg-emerald-50 border-emerald-200':'bg-amber-50 border-amber-200'}"><b>${u.passwordHash?'✅ มีรหัสผ่าน POS แล้ว':'⚠️ ยังไม่ได้ตั้งรหัสผ่าน POS'}</b><div class="text-xs mt-1 text-slate-600">เว้นช่องด้านล่างไว้ถ้าไม่ต้องการเปลี่ยน</div></div><label class="block text-sm font-semibold mb-1">ตั้ง/เปลี่ยนรหัสผ่าน POS</label><div class="relative mb-3"><input id="euPassword" type="password" autocomplete="new-password" placeholder="อย่างน้อย 8 ตัวอักษร" class="w-full border rounded-lg p-3 pr-12"><button type="button" onclick="toggleSupabasePassword('euPassword',this)" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xl">👁️</button></div><label class="block text-sm font-semibold mb-1">ยืนยันรหัสผ่านใหม่</label><input id="euPassword2" type="password" autocomplete="new-password" placeholder="พิมพ์รหัสใหม่อีกครั้ง" class="w-full border rounded-lg p-3 mb-3">`:''}
     <label class="block text-sm font-semibold mb-1">${ownerView?'PIN POS':'PIN ใหม่'} <span class="text-slate-400">${ownerView?'(กด 👁️ เพื่อดู / แก้ได้เลย)':'(เว้นว่างถ้าไม่เปลี่ยน)'}</span></label><div class="relative mb-3"><input id="euPin" maxlength="6" value="${esc(currentPin)}" placeholder="PIN 4–6 หลัก" class="w-full border rounded-lg p-3 pr-12 text-center text-2xl tracking-widest" inputmode="numeric" type="password">${ownerView?`<button type="button" onclick="toggleSupabasePassword('euPin',this)" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xl">👁️</button>`:''}</div>
-    <label class="flex gap-2 mb-4 items-center"><input id="euActive" type="checkbox" class="w-5 h-5" ${u.active!==false?'checked':''} ${u.role==='owner'?'disabled':''}> เปิดใช้งาน</label>
-    ${u.role==='owner'?'<div class="rounded-lg bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 mb-4">Owner หลักยังกันลบ/ปิด/ลดสิทธิ์ เพื่อป้องกันร้านถูกล็อกออกจากระบบ</div>':''}
+    <label class="flex gap-2 mb-4 items-center"><input id="euActive" type="checkbox" class="w-5 h-5" ${u.active!==false?'checked':''} ${ownerAccountProtected(u)||String(u.id)===String(currentUser?.id)?'disabled':''}> เปิดใช้งาน</label>
+    ${u.role==='owner'?'<div class="rounded-lg bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 mb-4">ต้องเหลือ Owner ที่เข้าใช้งานได้อย่างน้อยหนึ่งบัญชี และไม่ปิดหรือลดสิทธิ์บัญชีที่กำลังใช้งาน</div>':''}
     <div class="flex gap-2"><button onclick="closeModal(this)" class="flex-1 bg-slate-200 rounded p-3">ยกเลิก</button><button onclick="saveEditUser('${u.id}',this)" class="flex-1 text-white rounded p-3 font-bold" style="background:${state.config.primary_action_color}">บันทึก</button></div>
     ${canDeletePosUser(u)&&ownerView?`<button onclick="deletePosUserFromEdit('${u.id}',this)" class="w-full mt-3 bg-red-50 text-red-700 border border-red-200 rounded-xl p-3 font-bold">🗑️ ลบบัญชีผู้ใช้งานนี้</button>`:''}
   </div>`)
 }
 async function saveEditUser(id,btn){
   if(!requirePermission('manageUsers','ไม่มีสิทธิ์จัดการผู้ใช้'))return;
-  const u=state.users.find(x=>x.id===id);if(!u)return;
-  const name=document.getElementById('euName')?.value.trim()||u.name,email=normalizePosUserEmail(document.getElementById('euEmail')?.value),pin=document.getElementById('euPin')?.value.trim()||'',password=document.getElementById('euPassword')?.value||'',password2=document.getElementById('euPassword2')?.value||'';
+  const u=state.users.find(x=>x.id===id);if(!u)return;if(u.role==='owner'&&currentUser?.role!=='owner')return toast('เฉพาะ Owner',true);
+  const name=document.getElementById('euName')?.value.trim()||'',email=normalizePosUserEmail(document.getElementById('euEmail')?.value),pin=document.getElementById('euPin')?.value.trim()||'',password=document.getElementById('euPassword')?.value||'',password2=document.getElementById('euPassword2')?.value||'';
   if(!name)return toast('กรอกชื่อผู้ใช้งาน',true);if(!email)return toast('กรอกอีเมลผู้ใช้งาน',true);if(!isValidPosUserEmail(email))return toast('รูปแบบอีเมลไม่ถูกต้อง',true);if(posUserEmailExists(email,id))return toast('อีเมลนี้ถูกใช้กับผู้ใช้งานคนอื่นแล้ว',true);if(pin&&!/^[0-9]{4,6}$/.test(pin))return toast('PIN ต้องเป็นตัวเลข 4–6 หลัก',true);
   if(password){if(currentUser?.role!=='owner')return toast('เฉพาะ Owner ที่ตั้งรหัสผ่าน POS ได้',true);if(password.length<8)return toast('รหัสผ่าน POS ต้องมีอย่างน้อย 8 ตัวอักษร',true);if(password!==password2)return toast('ยืนยันรหัสผ่าน POS ไม่ตรงกัน',true)}
-  const before={name:u.name,email:normalizePosUserEmail(u.email),role:u.role,active:u.active!==false,pin:String(u.pin||'')},nextRole=u.role==='owner'?'owner':(document.getElementById('euRole')?.value||u.role),nextActive=u.role==='owner'?true:(document.getElementById('euActive')?.checked!==false);
+  const before={name:u.name,email:normalizePosUserEmail(u.email),role:u.role,active:u.active!==false,pin:String(u.pin||'')},nextRole=document.getElementById('euRole')?.value||u.role,nextActive=document.getElementById('euActive')?.checked!==false;
+  if(!['owner','manager','cashier'].includes(nextRole)||(nextRole==='owner'&&currentUser?.role!=='owner'))return toast('ไม่มีสิทธิ์กำหนดบทบาทนี้',true);
+  if((ownerAccountProtected(u)||String(u.id)===String(currentUser?.id))&&(nextRole!==u.role||!nextActive))return toast('ไม่สามารถปิดหรือลดสิทธิ์บัญชีนี้',true);
   try{
     u.name=name;u.email=email;u.role=nextRole;u.active=nextActive;if(pin)u.pin=pin;if(password){await setPosUserPassword(u,password);audit('user_password_reset',`${u.name} • ${u.email}`,'user',u.id)}
     const changes=[];if(before.name!==u.name)changes.push(`ชื่อ ${before.name} → ${u.name}`);if(before.email!==u.email)changes.push(`อีเมล ${before.email||'-'} → ${u.email||'-'}`);if(before.role!==u.role)changes.push(`สิทธิ์ ${roleName(before.role)} → ${roleName(u.role)}`);if(before.active!==u.active)changes.push(u.active?'เปิดใช้งาน':'ปิดใช้งาน');if(before.pin!==String(u.pin||''))changes.push('เปลี่ยน PIN');if(password)changes.push('ตั้ง/เปลี่ยนรหัสผ่าน POS');
@@ -1459,7 +1462,7 @@ async function saveEditUser(id,btn){
 }
 function deletePosUserCore(id){
   if(!requireRole(['owner'])){toast('เฉพาะเจ้าของร้านที่ลบผู้ใช้งานได้',true);return false}
-  const u=state.users.find(x=>String(x.id)===String(id));if(!u)return false;if(u.role==='owner'){toast('ไม่สามารถลบบัญชี Owner หลักได้',true);return false}if(currentUser&&String(currentUser.id)===String(u.id)){toast('ไม่สามารถลบบัญชีที่กำลังใช้งานอยู่',true);return false}
+  const u=state.users.find(x=>String(x.id)===String(id));if(!u)return false;if(ownerAccountProtected(u)){toast('ต้องเหลือเจ้าของร้านที่เข้าใช้งานได้อย่างน้อยหนึ่งบัญชี',true);return false}if(currentUser&&String(currentUser.id)===String(u.id)){toast('ไม่สามารถลบบัญชีที่กำลังใช้งานอยู่',true);return false}
   if(!confirm(`ลบผู้ใช้งาน "${u.name}" ออกจากระบบ?\n\nประวัติการขายและ Audit เดิมจะยังคงอยู่`))return false;
   state.users=state.users.filter(x=>String(x.id)!==String(id));audit('user_delete',`${u.name} • ${normalizePosUserEmail(u.email)||'ไม่มีอีเมล'} • ${roleName(u.role)}`,'user',id);saveState();return true
 }
