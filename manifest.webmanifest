@@ -1,26 +1,17 @@
 {
-  "name": "Rattana POS - ร้านรัตนาพานิชย์",
+  "id": "./",
+  "name": "Rattana POS",
   "short_name": "Rattana POS",
-  "description": "ระบบ POS ร้านรัตนาพานิชย์",
+  "description": "ระบบขายหน้าร้านรัตนาพานิชย์ รองรับการเปิดออฟไลน์หลังเตรียมไฟล์",
   "lang": "th",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#f8fafc",
+  "background_color": "#eef2ff",
   "theme_color": "#10b981",
   "icons": [
-    {
-      "src": "./icons/icon-192.png",
-      "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./icons/icon-512.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
-    }
+    {"src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
   ]
 }
