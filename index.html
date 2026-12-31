@@ -8,8 +8,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Rattana POS">
-  <title>Rattana POS - Full Offline Mode v6.18.76</title>
-  <meta name="rattana-pos-version" content="6.18.76">
+  <title>Rattana POS - Mobile Product Easy v6.18.77</title>
+  <meta name="rattana-pos-version" content="6.18.77">
   <link rel="manifest" href="./manifest.webmanifest" id="rattanaDynamicManifest">
   <link rel="icon" href="./icon-192.png">
   <link rel="apple-touch-icon" href="./icon-192.png">
@@ -275,6 +275,66 @@
 .pos-sidekeys button{width:100%;font-size:14px!important;font-weight:800}
 }
 </style>
+<style id="mobileProductStyles">
+
+    /* v6.18.77 — Mobile Product Easy: one scroll area, persistent save/cancel row. */
+    body[data-product-form-open="1"]{filter:none!important}
+    .app-product-scanner.app-modal-root{z-index:90}
+    .app-product-modal.app-modal-root{position:fixed;inset:0;display:flex;z-index:80;padding:10px!important;align-items:center!important;justify-content:center!important;overflow:hidden}
+    .app-product-modal .app-modal-viewport{width:100%;height:100%;max-height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden!important;padding:0!important;scrollbar-gutter:auto}
+    .app-product-modal .app-modal-viewport>.app-product-form{display:flex;flex-direction:column;width:min(100%,650px)!important;max-width:650px!important;height:min(100%,760px);max-height:100%!important;min-height:0;overflow:hidden!important;padding:0!important;margin:0!important;background:#fff;border:1px solid #e2e8f0;border-radius:18px!important;box-shadow:0 16px 42px #0f172a33}
+    .app-product-form .product-form-header{flex:0 0 auto;padding:14px 18px;border-bottom:1px solid #e2e8f0;background:#fff}
+    .app-product-form .product-form-header h3{margin:0;font-size:21px;line-height:1.4;font-weight:750;color:#0f172a}
+    .app-product-form .product-form-body{flex:1 1 auto;min-height:0;overflow-y:auto!important;overflow-x:hidden!important;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-gutter:stable;padding:14px 18px 20px;scroll-padding:14px;color:#1e293b}
+    .app-product-form .product-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+    .app-product-form .product-wide{grid-column:1/-1}
+    .app-product-form .product-field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:14px;font-weight:600;line-height:1.4}
+    .app-product-form .product-field input:not([type=file]),.app-product-form .product-field select,.app-product-form [data-product-unit-row] input{display:block;min-width:0;width:100%;max-width:100%;min-height:44px;font-size:16px;line-height:1.4;font-weight:500;padding:10px 11px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#0f172a}
+    .app-product-form .product-field input:focus,.app-product-form .product-field select:focus,.app-product-form [data-product-unit-row] input:focus{outline:2px solid #6366f1;outline-offset:1px}
+    .app-product-form .product-field input:disabled{background:#f1f5f9;color:#64748b}
+    .app-product-form .product-numeric{font-variant-numeric:tabular-nums}
+    .app-product-form .product-photo{padding:12px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:13px}
+    .app-product-form .product-photo-top{display:grid;grid-template-columns:88px minmax(0,1fr);gap:10px;align-items:center}
+    .app-product-form .product-photo-preview{width:88px;height:88px;overflow:hidden;border:1px dashed #94a3b8;border-radius:11px;display:flex;align-items:center;justify-content:center;background:#fff}
+    .app-product-form .product-photo-preview img{width:100%;height:100%;object-fit:contain}
+    .app-product-form .product-photo-buttons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+    .app-product-form .product-photo-buttons button,.app-product-form .product-barcode button,.app-product-form .product-extra button{min-height:42px;font-size:14px;line-height:1.35;white-space:normal;overflow-wrap:anywhere}
+    .app-product-form .product-photo-buttons button{padding:7px 5px}
+    .app-product-form .product-barcode{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:stretch;min-width:0}
+    .app-product-form .product-barcode button{min-width:58px;padding:7px 10px;white-space:nowrap}
+    .app-product-form .product-extra{border:1px solid #cbd5e1;border-radius:12px;margin-top:12px;background:#f8fafc;overflow:hidden}
+    .app-product-form .product-extra summary{padding:13px 12px;cursor:pointer;font-size:15px;line-height:1.4;font-weight:700;min-height:46px;color:#334155}
+    .app-product-form .product-extra-body{border-top:1px solid #e2e8f0;padding:12px}
+    .app-product-form .product-form-footer{flex:0 0 auto;background:#fff;border-top:1px solid #cbd5e1;box-shadow:0 -5px 14px #0f172a0a;padding:10px 18px max(12px,env(safe-area-inset-bottom));z-index:2}
+    .app-product-form .product-form-actions{display:grid;grid-template-columns:minmax(82px,1fr) minmax(0,2fr);gap:9px}
+    .app-product-form .product-form-actions button{font-size:17px!important;line-height:1.3;font-weight:750;min-height:50px;padding:10px 8px;border-radius:11px;white-space:normal}
+    .app-product-form .product-form-actions .product-save-button{background:#047857;color:white;border:1px solid #047857}
+    .app-product-form .product-form-actions .product-save-button:disabled{opacity:.64;cursor:wait}
+    .app-product-form .product-form-actions .product-cancel-button{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
+    .app-product-form .product-form-error{font-size:13px;font-weight:600;color:#b91c1c;margin:0 0 6px;line-height:1.3}
+    .app-product-form .product-form-error[hidden]{display:none!important}
+    .app-product-form [data-product-unit-row]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;align-items:end}
+    .app-product-form [data-product-unit-row]>button{grid-column:1/-1;justify-self:end;min-width:56px}
+    .app-product-form #pRecognitionInfo,.app-product-form #pMatchInfo{overflow-wrap:anywhere}
+    .app-product-form #pRecognitionInfo button,.app-product-form #pMatchInfo button{min-height:40px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+    @media(max-width:767px),(max-width:950px) and (pointer:coarse){
+      .app-product-modal.app-modal-root{inset:auto!important;top:var(--product-vv-top,0px)!important;left:var(--product-vv-left,0px)!important;width:var(--product-vv-width,100%)!important;height:var(--product-vv-height,100dvh)!important;max-height:var(--product-vv-height,100dvh)!important;padding:0!important;align-items:stretch!important}
+      .app-product-modal .app-modal-viewport{width:100%!important;max-width:100%!important;height:100%!important;max-height:100%!important;align-items:stretch;justify-content:stretch}
+      .app-product-modal .app-modal-viewport>.app-product-form{width:100%!important;max-width:100%!important;height:100%!important;max-height:100%!important;border:0;border-radius:0!important;box-shadow:none}
+      .app-product-form .product-form-header{padding:max(10px,env(safe-area-inset-top)) 14px 9px}
+      .app-product-form .product-form-header h3{font-size:19px}
+      .app-product-form .product-form-body{padding:11px max(12px,env(safe-area-inset-right)) 18px max(12px,env(safe-area-inset-left));scrollbar-gutter:auto;scroll-padding:10px}
+      .app-product-form .product-form-grid{gap:10px}
+      .app-product-form .product-field{font-size:13.5px}
+      .app-product-form .product-form-footer{padding:9px max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+      .app-product-form .product-form-actions button{min-height:50px}
+      .app-product-form .product-photo-preview{width:76px;height:76px}
+      .app-product-form .product-photo-top{grid-template-columns:76px minmax(0,1fr);gap:8px}
+      .app-product-form .product-photo{padding:9px}
+    }
+    @media(max-width:350px){.app-product-form .product-photo-top{grid-template-columns:62px minmax(0,1fr)}.app-product-form .product-photo-preview{width:62px;height:68px}.app-product-form .product-photo-buttons{gap:5px}.app-product-form .product-photo-buttons button{font-size:13px}.app-product-form .product-form-actions{grid-template-columns:minmax(76px,1fr) minmax(0,1.7fr)}}
+    @media(max-height:350px) and (pointer:coarse){.app-product-form .product-form-header{padding-top:4px;padding-bottom:4px}.app-product-form .product-form-footer{padding-top:5px;padding-bottom:max(5px,env(safe-area-inset-bottom))}.app-product-form .product-form-actions button{min-height:44px;padding:6px}}
+</style>
 </head>
 <body class="min-h-full">
 <div id="app"></div>
@@ -304,7 +364,7 @@ const SUPABASE_AUTH_URL_AT_LOAD = location.href;
 // v6.18.60: Owner PIN recovery + stability controls.
 const SIMPLE_PIN_READY_KEY = STORAGE_KEY + '_simple_pin_ready_v1';
 const OFFLINE_LINK_BLOCK_KEY=STORAGE_KEY+'_offline_link_block_v1';
-const OFFLINE_VERSION='6.18.76';
+const OFFLINE_VERSION='6.18.77';
 let offlineReconnectBusy=false,offlineReconnectAt=0;
 const SIMPLE_PIN_USERS_SYNCED_KEY = STORAGE_KEY + '_simple_pin_users_synced_v1';
 const LOCAL_DB_NAME = 'rattana_pos_local_permanent_v1';
@@ -643,7 +703,7 @@ function mergeStatesInBrowser(cloud,local){
 function initSupabaseClient(){
   if(supabaseClient)return supabaseClient;
   if(!window.supabase?.createClient)throw new Error('โหลด Supabase SDK ไม่สำเร็จ');
-  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{headers:{'x-rattana-pos-version':'6.18.76'},fetch:async(input,init={})=>{const controller=new AbortController(),outer=init.signal,abort=()=>controller.abort();if(outer?.aborted)abort();else outer?.addEventListener('abort',abort,{once:true});const timer=setTimeout(abort,30000);try{return await fetch(input,{...init,signal:controller.signal})}finally{clearTimeout(timer);outer?.removeEventListener('abort',abort)}}}});
+  supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true},global:{headers:{'x-rattana-pos-version':'6.18.77'},fetch:async(input,init={})=>{const controller=new AbortController(),outer=init.signal,abort=()=>controller.abort();if(outer?.aborted)abort();else outer?.addEventListener('abort',abort,{once:true});const timer=setTimeout(abort,30000);try{return await fetch(input,{...init,signal:controller.signal})}finally{clearTimeout(timer);outer?.removeEventListener('abort',abort)}}}});
   return supabaseClient
 }
 function normalizeSupabaseAccess(data){
@@ -750,7 +810,7 @@ function isSupabaseRecoveryUrl(){const a=parseSupabaseAuthUrl();return a.type===
 function cleanSupabaseRecoveryUrl(){localStorage.removeItem(SUPABASE_RECOVERY_PENDING_KEY);try{history.replaceState(null,'',location.pathname)}catch(_){} }
 function supabaseLoginScreen(message='',kind='error'){
   supabaseRecoveryMode=false;supabaseBootDone=true;const app=document.getElementById('app'),msgClass=kind==='success'?'bg-emerald-50 border-emerald-200 text-emerald-700':'bg-red-50 border-red-200 text-red-700',saved=rememberedSupabaseEmail();
-  app.innerHTML=`<div class="min-h-screen flex items-center justify-center p-4" style="background:${state.config.background_color}"><div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-7"><div class="text-center mb-6"><div class="text-6xl">🔗</div><h1 class="text-2xl font-bold mt-2">เชื่อมเครื่องกับร้าน</h1><p class="text-slate-500">ทำครั้งเดียวบนเครื่องนี้</p><p class="text-xs text-emerald-700 mt-1">หลังเชื่อมแล้ว ผู้ใช้เข้าได้ด้วยอีเมล+รหัสผ่าน POS หรือชื่อ+PIN • v6.18.76</p></div>${message?`<div class="${msgClass} border rounded-xl p-3 mb-3 text-sm">${esc(message)}</div>`:''}<form autocomplete="on" onsubmit="event.preventDefault();doSupabaseLogin()"><label class="block font-semibold mb-1">อีเมลเจ้าของร้าน</label><input id="sbEmail" name="email" type="email" value="${esc(saved)}" autocomplete="username" class="w-full border rounded-xl px-4 py-3 mb-3" placeholder="owner@example.com" onkeydown="if(event.key==='Enter')document.getElementById('sbPassword').focus()"><label class="block font-semibold mb-1">รหัสผ่านบัญชีเจ้าของร้าน</label><div class="relative"><input id="sbPassword" name="password" type="password" autocomplete="current-password" class="w-full border rounded-xl pl-4 pr-12 py-3"><button type="button" onclick="toggleSupabasePassword('sbPassword',this)" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xl">👁️</button></div><label class="flex items-center gap-2 mt-3 text-sm"><input id="sbRememberEmail" type="checkbox" checked> จำอีเมลบนเครื่องนี้</label><button id="sbLoginBtn" type="submit" class="w-full mt-4 rounded-xl py-3 bg-emerald-600 text-white font-bold text-lg">เชื่อมเครื่องนี้กับร้าน</button></form>${canUseOfflinePinAccess()?`<button type="button" onclick="enterOfflinePinMode('เข้าใช้งานจากข้อมูลที่บันทึกไว้ในเครื่อง')" class="w-full mt-2 rounded-xl py-3 bg-indigo-50 border border-indigo-300 text-indigo-900 font-bold">📴 เข้า POS ด้วยบัญชีผู้ใช้ / PIN ออฟไลน์</button>`:''}<button type="button" onclick="supabaseForgotPasswordScreen()" class="w-full mt-2 rounded-xl py-3 bg-amber-50 border border-amber-300 text-amber-900 font-bold">🔑 ลืมรหัสผ่านเจ้าของร้าน?</button><div class="mt-4 rounded-xl bg-sky-50 border border-sky-200 p-3 text-sm text-sky-900"><b>ง่ายแบบหน้าร้าน:</b> บัญชี Supabase ใช้เฉพาะตอนเชื่อมเครื่องครั้งแรก หลังเชื่อมสำเร็จ ผู้ใช้เข้า POS ด้วยอีเมล+รหัสผ่าน POS หรือชื่อ+PIN ได้</div></div></div>`;
+  app.innerHTML=`<div class="min-h-screen flex items-center justify-center p-4" style="background:${state.config.background_color}"><div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-7"><div class="text-center mb-6"><div class="text-6xl">🔗</div><h1 class="text-2xl font-bold mt-2">เชื่อมเครื่องกับร้าน</h1><p class="text-slate-500">ทำครั้งเดียวบนเครื่องนี้</p><p class="text-xs text-emerald-700 mt-1">หลังเชื่อมแล้ว ผู้ใช้เข้าได้ด้วยอีเมล+รหัสผ่าน POS หรือชื่อ+PIN • v6.18.77</p></div>${message?`<div class="${msgClass} border rounded-xl p-3 mb-3 text-sm">${esc(message)}</div>`:''}<form autocomplete="on" onsubmit="event.preventDefault();doSupabaseLogin()"><label class="block font-semibold mb-1">อีเมลเจ้าของร้าน</label><input id="sbEmail" name="email" type="email" value="${esc(saved)}" autocomplete="username" class="w-full border rounded-xl px-4 py-3 mb-3" placeholder="owner@example.com" onkeydown="if(event.key==='Enter')document.getElementById('sbPassword').focus()"><label class="block font-semibold mb-1">รหัสผ่านบัญชีเจ้าของร้าน</label><div class="relative"><input id="sbPassword" name="password" type="password" autocomplete="current-password" class="w-full border rounded-xl pl-4 pr-12 py-3"><button type="button" onclick="toggleSupabasePassword('sbPassword',this)" class="absolute right-2 top-1/2 -translate-y-1/2 px-2 py-1 text-xl">👁️</button></div><label class="flex items-center gap-2 mt-3 text-sm"><input id="sbRememberEmail" type="checkbox" checked> จำอีเมลบนเครื่องนี้</label><button id="sbLoginBtn" type="submit" class="w-full mt-4 rounded-xl py-3 bg-emerald-600 text-white font-bold text-lg">เชื่อมเครื่องนี้กับร้าน</button></form>${canUseOfflinePinAccess()?`<button type="button" onclick="enterOfflinePinMode('เข้าใช้งานจากข้อมูลที่บันทึกไว้ในเครื่อง')" class="w-full mt-2 rounded-xl py-3 bg-indigo-50 border border-indigo-300 text-indigo-900 font-bold">📴 เข้า POS ด้วยบัญชีผู้ใช้ / PIN ออฟไลน์</button>`:''}<button type="button" onclick="supabaseForgotPasswordScreen()" class="w-full mt-2 rounded-xl py-3 bg-amber-50 border border-amber-300 text-amber-900 font-bold">🔑 ลืมรหัสผ่านเจ้าของร้าน?</button><div class="mt-4 rounded-xl bg-sky-50 border border-sky-200 p-3 text-sm text-sky-900"><b>ง่ายแบบหน้าร้าน:</b> บัญชี Supabase ใช้เฉพาะตอนเชื่อมเครื่องครั้งแรก หลังเชื่อมสำเร็จ ผู้ใช้เข้า POS ด้วยอีเมล+รหัสผ่าน POS หรือชื่อ+PIN ได้</div></div></div>`;
   setTimeout(()=>document.getElementById(saved?'sbPassword':'sbEmail')?.focus(),30)
 }
 function supabaseSignupScreen(message='',kind='error'){
@@ -1006,7 +1066,7 @@ function simplePinLoginScreen(message='',kind='error'){
   const msgClass=kind==='success'?'bg-emerald-50 border-emerald-200 text-emerald-700':'bg-red-50 border-red-200 text-red-700';
   const savedEmail=rememberedPosLoginEmail(),emailReady=users.some(u=>normalizePosUserEmail(u.email)&&u.passwordHash);
   app.innerHTML=`<div class="min-h-screen flex items-center justify-center p-4" style="background:${state.config.background_color}"><div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-7">
-    <div class="text-center mb-5"><div class="text-6xl">🛒</div><h1 class="text-2xl font-bold mt-2">${esc(state.config.store_name)}</h1><p class="text-slate-500">เข้าสู่ระบบ Rattana POS</p><p class="text-xs text-emerald-700 mt-1">${supabaseSession?.user?'🟢 เครื่องเชื่อมร้านแล้ว':'🟡 โหมดข้อมูลในเครื่อง'} • v6.18.76</p><p data-offline-ready class="text-xs mt-1 text-slate-600">${esc(offlineReady.ready?'✓ ไฟล์พร้อมเปิดออฟไลน์':offlineReady.detail)}</p></div>
+    <div class="text-center mb-5"><div class="text-6xl">🛒</div><h1 class="text-2xl font-bold mt-2">${esc(state.config.store_name)}</h1><p class="text-slate-500">เข้าสู่ระบบ Rattana POS</p><p class="text-xs text-emerald-700 mt-1">${supabaseSession?.user?'🟢 เครื่องเชื่อมร้านแล้ว':'🟡 โหมดข้อมูลในเครื่อง'} • v6.18.77</p><p data-offline-ready class="text-xs mt-1 text-slate-600">${esc(offlineReady.ready?'✓ ไฟล์พร้อมเปิดออฟไลน์':offlineReady.detail)}</p></div>
     ${message?`<div class="${msgClass} border rounded-xl p-3 mb-3 text-sm">${esc(message)}</div>`:''}
     <div class="flex gap-2 mb-4">
       <button id="posEmailModeBtn" onclick="setPosLoginMode('email')" class="flex-1 rounded-xl py-2.5 font-bold border">📧 อีเมล + รหัสผ่าน</button>
@@ -1255,10 +1315,10 @@ function handleCashInput(el){const formatted=formatCashText(el.value);el.value=f
 function handlePopupCashInput(el){const formatted=formatCashText(el.value);el.value=formatted;cashReceived=formatted;paymentMethod='cash';updatePaymentPopup()}
 function beep(){ try{const ac=new (window.AudioContext||window.webkitAudioContext)(),o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.frequency.value=760;g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.01,ac.currentTime+.08);o.start();o.stop(ac.currentTime+.08)}catch(e){} }
 function toast(msg,error=false){const el=document.createElement('div');el.className=`fixed top-4 right-4 z-[100] px-5 py-3 rounded-xl shadow-xl text-white ${error?'bg-red-600':'bg-slate-800'}`;el.textContent=msg;document.body.appendChild(el);setTimeout(()=>el.remove(),2800)}
-function syncModalScrollLock(){const locked=!!(document.querySelector('.app-modal-root')||document.getElementById('settingsWorkspace'));document.body.style.overflow=locked?'hidden':'';if(locked)document.body.dataset.scrollLocked='1';else delete document.body.dataset.scrollLocked}
+function syncModalScrollLock(){const locked=!!(document.querySelector('.app-modal-root')||document.getElementById('settingsWorkspace'));document.body.style.overflow=locked?'hidden':'';if(document.querySelector('.app-product-modal'))document.body.dataset.productFormOpen='1';else delete document.body.dataset.productFormOpen;if(locked)document.body.dataset.scrollLocked='1';else delete document.body.dataset.scrollLocked}
 function applyUniversalScrollLock(scope=document){
   const root=scope&&scope.querySelectorAll?scope:document;
-  const skip=el=>!!el.closest?.('.classic-pos .pos-actions,.classic-pos .pos-summary,.classic-pos .pos-terminal,.pay-popup-presets,.pay-popup-actions');
+  const skip=el=>!!el.closest?.('.app-product-form,.classic-pos .pos-actions,.classic-pos .pos-summary,.classic-pos .pos-terminal,.pay-popup-presets,.pay-popup-actions');
   root.querySelectorAll('table').forEach(table=>{
     if(table.closest('.pos-table-wrap')||skip(table))return;
     const holder=table.parentElement;
@@ -1283,7 +1343,7 @@ function scheduleUniversalScrollLock(scope=document){cancelAnimationFrame(univer
 const universalScrollLockObserver=new MutationObserver(()=>scheduleUniversalScrollLock(document));
 universalScrollLockObserver.observe(document.body,{childList:true,subtree:true});
 window.addEventListener('resize',()=>{applyDeviceProfile();scheduleUniversalScrollLock(document)},{passive:true});
-function modal(html){const settingsPage=settingsTabMode&&!String(html||'').includes('pay-popup-card');if(settingsPage){const home=settingsWorkspaceOpeningHome;settingsWorkspaceOpeningHome=false;return settingsWorkspacePush(html,{home,kind:home?'home':'modal',parentTab:settingsWorkspaceTab})}const m=document.createElement('div');m.className='app-modal-root fixed inset-0 z-50 flex bg-black/50';m.innerHTML=`<div class="app-modal-viewport scrollbar-thin">${html}</div>`;const card=m.querySelector('.app-modal-viewport>div');if(card){card.classList.add('app-modal-card');card.style.maxWidth=card.style.maxWidth||'';card.style.maxHeight='calc(100dvh - 24px)';card.style.overflowY='auto'}if(m.querySelector('.pay-popup-card'))m.classList.add('app-modal-center');m.addEventListener('click',e=>{if(e.target===m){stopScanner();m.remove();syncModalScrollLock()}});document.body.appendChild(m);syncModalScrollLock();const v=m.querySelector('.app-modal-viewport');if(v)v.scrollTop=0;requestAnimationFrame(()=>{const box=(card||m.querySelector('.app-modal-viewport>div'));if(!box)return;const limit=window.innerHeight-32;const tooTall=box.scrollHeight>limit||box.getBoundingClientRect().height>limit;if(tooTall)m.classList.add('app-modal-top');else m.classList.remove('app-modal-top');if(v)v.scrollTop=0;box.scrollTop=0;applyUniversalScrollLock(m);bindExclusiveCategoryAccordions(m)});return m}
+function modal(html){const productPanel=String(html||'').includes('data-product-form=');const productScanner=String(html||'').includes('id="barcodeScanHint"');const settingsPage=settingsTabMode&&!productPanel&&!productScanner&&!String(html||'').includes('pay-popup-card');if(settingsPage){const home=settingsWorkspaceOpeningHome;settingsWorkspaceOpeningHome=false;return settingsWorkspacePush(html,{home,kind:home?'home':'modal',parentTab:settingsWorkspaceTab})}const m=document.createElement('div');m.className='app-modal-root fixed inset-0 z-50 flex bg-black/50';m.innerHTML=`<div class="app-modal-viewport scrollbar-thin">${html}</div>`;const card=m.querySelector('.app-modal-viewport>div');if(card){card.classList.add('app-modal-card');card.style.maxWidth=card.style.maxWidth||'';card.style.maxHeight='calc(100dvh - 24px)';card.style.overflowY='auto'}if(productPanel)m.classList.add('app-product-modal');if(productScanner)m.classList.add('app-product-scanner');if(m.querySelector('.pay-popup-card'))m.classList.add('app-modal-center');m.addEventListener('click',e=>{if(e.target===m){stopScanner();m.remove();syncModalScrollLock()}});document.body.appendChild(m);syncModalScrollLock();if(productPanel)updateProductFormViewport();const v=m.querySelector('.app-modal-viewport');if(v)v.scrollTop=0;requestAnimationFrame(()=>{if(productPanel){updateProductFormViewport();return}const box=(card||m.querySelector('.app-modal-viewport>div'));if(!box)return;const limit=window.innerHeight-32;const tooTall=box.scrollHeight>limit||box.getBoundingClientRect().height>limit;if(tooTall)m.classList.add('app-modal-top');else m.classList.remove('app-modal-top');if(v)v.scrollTop=0;box.scrollTop=0;applyUniversalScrollLock(m);bindExclusiveCategoryAccordions(m)});return m}
 function closeModal(el){if(settingsTabMode&&el?.closest?.('#settingsWorkspace')){settingsWorkspaceBack();return}const root=el?.closest?.('.fixed.inset-0');if(root)root.remove();syncModalScrollLock()}
 function ownerReportOnlyMode(){const p=getDevicePrefs(),d=detectPhysicalDevice(),phoneLike=Math.min(Number(d.width)||0,Number(d.height)||0)<=700&&((Number(d.touchPoints)||0)>0||!!d.coarse);return !!(currentUser?.role==='owner'&&p.ownerReportOnly&&(d.mode==='mobile'||phoneLike))}
 function disableOwnerReportOnly(){const p=getDevicePrefs();p.ownerReportOnly=false;setDevicePrefs(p);activeTab='dashboard';render();toast('ปิดโหมดเจ้าของดูรายงานอย่างเดียวแล้ว')}
@@ -1708,6 +1768,30 @@ function editDiscount(id,unitId='base'){if(!requirePermission('discount','ไม
 function saveDiscount(id,unitId,btn,approved=false){const i=cartItemByUnit(id,unitId);if(!i)return;const value=Math.max(0,n(document.getElementById('dValue').value)),rules=approvalRules();if(!approved&&rules.enabled&&value>rules.discountBaht&&!requireRole(['owner','manager']))return requestManagerApproval(`ส่วนลดรายการ ${i.name} (${i.unitName||'ชิ้น'}) ${money(value)}`,()=>saveDiscount(id,unitId,btn,true));i.discountType='baht';i.discount=value;audit('discount',`${i.name} (${i.unitName||'ชิ้น'}) ลด ${money(i.discount)}`,'product',id);closeModal(btn);render()}
 function clearCart(){if(confirm('ล้างสินค้าทั้งหมดในตะกร้า?')){cart=[];resetBillDiscount();memberPointRedemption={points:0,baht:0};cashReceived='';render()}}
 
+function updateProductFormViewport(){
+  const panel=document.querySelector('.app-product-modal');if(!panel)return;
+  const vv=window.visualViewport,compact=window.matchMedia('(max-width:767px), (max-width:950px) and (pointer:coarse)').matches;
+  if(!compact)return;
+  const h=Math.max(1,Math.round(vv?.height||window.innerHeight)),w=Math.max(1,Math.round(vv?.width||window.innerWidth));
+  panel.style.setProperty('--product-vv-height',h+'px');panel.style.setProperty('--product-vv-width',w+'px');
+  panel.style.setProperty('--product-vv-top',Math.max(0,Math.round(vv?.offsetTop||0))+'px');panel.style.setProperty('--product-vv-left',Math.max(0,Math.round(vv?.offsetLeft||0))+'px');
+  const body=panel.querySelector('.product-form-body'),field=document.activeElement;
+  if(body&&field?.matches('input:not([type=file]),select,textarea')&&body.contains(field)){
+    const r=field.getBoundingClientRect(),b=body.getBoundingClientRect();if(r.bottom>b.bottom-8||r.top<b.top+8)field.scrollIntoView({block:'nearest',inline:'nearest'})
+  }
+}
+let productViewportFrame=0;
+function scheduleProductViewport(){if(productViewportFrame)return;productViewportFrame=requestAnimationFrame(()=>{productViewportFrame=0;updateProductFormViewport()})}
+window.addEventListener('resize',scheduleProductViewport,{passive:true});
+window.visualViewport?.addEventListener('resize',scheduleProductViewport,{passive:true});
+window.visualViewport?.addEventListener('scroll',scheduleProductViewport,{passive:true});
+document.addEventListener('focusin',e=>{if(e.target?.closest?.('.app-product-form'))scheduleProductViewport()});
+function setProductFormFeedback(message='',field=null,form=document.querySelector('.app-product-form')){
+  if(!form)return;const feedback=form.querySelector('#productFormError');if(feedback){feedback.hidden=!message;feedback.textContent=message}
+  if(field){const extra=field.closest('details');if(extra)extra.open=true;field.focus({preventScroll:true});field.scrollIntoView({block:'nearest',inline:'nearest'})}
+}
+function cancelProductForm(button){cancelProductPhotoJob();productOcrSource='';productImageDraft='';productImageHashDraft='';productBarcodeDraft='';productEditingId='';productRecognitionCandidateId='';closeModal(button)}
+function productBarcodeNext(event){if(event.key!=='Enter'||event.isComposing)return;event.preventDefault();event.stopPropagation();const form=event.target.closest('.app-product-form');const field=form?.querySelector(!form.querySelector('#pName').value.trim()?'#pName':'#pPrice');field?.focus()}
 function addProduct(openCamera=false,presetBarcode=''){if(!requirePermission('addProduct','ไม่มีสิทธิ์เพิ่มสินค้า'))return;cancelProductPhotoJob();productOcrSource='';productImageDraft='';productImageHashDraft='';productEditingId='';productRecognitionCandidateId='';productBarcodeDraft=String(presetBarcode||'').trim();modal(productForm());if(openCamera){const el=document.getElementById('pCameraInput');if(el)el.click()}else if(productBarcodeDraft){setTimeout(()=>document.getElementById('pName')?.focus(),30)}}
 function safeProductImage(v){return /^data:image\/(png|jpe?g|webp);base64,/i.test(String(v||''))?String(v):''}
 function productUnitRowsHtml(p){const rows=normalizeProductUnits(p||{});return rows.map(u=>productUnitRowHtml(u)).join('')||'<div id="noProductUnits" class="text-xs text-slate-400 text-center py-2">ยังไม่มีหน่วยขายเพิ่มเติม</div>'}
@@ -1717,13 +1801,40 @@ function ensureProductUnitEmpty(){const box=document.getElementById('productUnit
 function readProductUnitsFromForm(basePrice){const rows=[];document.querySelectorAll('[data-product-unit-row]').forEach(el=>{const name=(el.querySelector('[data-unit-name]')?.value||'').trim(),factor=Math.max(2,Math.trunc(n(el.querySelector('[data-unit-factor]')?.value,2))),barcode=(el.querySelector('[data-unit-barcode]')?.value||'').trim(),price=Math.max(0,n(el.querySelector('[data-unit-price]')?.value,basePrice*factor));if(name)rows.push({id:el.dataset.unitId||uid('unit'),name,factor,barcode,price:price||basePrice*factor})});return rows}
 function productForm(p=null){
   productImageDraft=safeProductImage(productImageDraft||p?.image||'');
-  return `<div class="bg-white rounded-2xl p-6 max-w-lg mx-auto"><h3 class="text-xl font-bold mb-4">${p?'✏️ แก้ไขสินค้า':'➕ เพิ่มสินค้า'}</h3><div class="grid grid-cols-2 gap-3">
- <label class="col-span-2">ชื่อสินค้า<input id="pName" value="${esc(p?.name||'')}" class="w-full border rounded-lg p-2"></label>
- <div class="col-span-2 border rounded-xl p-3 bg-slate-50"><div class="font-bold mb-2">📷 รูปสินค้า</div><div class="grid grid-cols-[120px_1fr] gap-3 items-center"><div class="w-[120px] h-[120px] bg-white border-2 border-dashed rounded-xl flex items-center justify-center overflow-hidden"><img id="pImagePreview" src="${productImageDraft}" class="${productImageDraft?'block':'hidden'} w-full h-full object-cover"><div id="pImageEmpty" class="${productImageDraft?'hidden':'block'} text-center text-slate-400 text-xs p-2">ยังไม่มีรูปสินค้า</div></div><div><input id="pCameraInput" type="file" accept="image/*" capture="environment" onchange="previewProductImage(event)" class="hidden"><input id="pGalleryInput" type="file" accept="image/*" onchange="previewProductImage(event)" class="hidden"><div class="grid grid-cols-2 gap-2"><button type="button" onclick="document.getElementById('pCameraInput').click()" class="bg-indigo-600 text-white rounded-lg p-2">📷 ถ่ายรูป</button><button type="button" onclick="document.getElementById('pGalleryInput').click()" class="bg-sky-100 rounded-lg p-2">🖼️ เลือกรูป</button></div><button type="button" onclick="clearProductImage()" class="w-full bg-red-50 text-red-700 rounded-lg p-2 mt-2">🗑️ ลบรูป</button><p id="pImageInfo" class="text-xs text-slate-500 mt-2">มือถือสามารถกด “ถ่ายรูป” เพื่อเปิดกล้องหลังได้</p><div id="pRecognitionInfo" role="status" aria-live="polite" class="mt-2 text-xs rounded-lg p-2 bg-emerald-50 text-emerald-800">${state.settings.aiProductRecognitionEnabled!==false?'✨ ถ่ายฉลากให้ชัด ระบบจะอ่านชื่อไทย/อังกฤษให้อัตโนมัติ':'ปิดอ่านชื่ออัตโนมัติ • กดอ่านชื่อจากรูปเองได้'}</div><div id="pMatchInfo" class="hidden mt-2 text-xs rounded-lg p-2"></div><div class="mt-2 flex flex-wrap gap-2"><button id="pReadNameBtn" type="button" onclick="retryProductImageName()" class="px-3 py-2 rounded-lg bg-emerald-100 text-emerald-900 font-bold">อ่านชื่อจากรูป</button>${getSyncCfg().url&&getSyncCfg().token?`<button type="button" onclick="requestProductCloudAI()" class="px-3 py-2 rounded-lg bg-indigo-50 text-indigo-800">AI ออนไลน์</button>`:''}</div></div></div></div>
- <label>ราคาขาย<input id="pPrice" type="number" step="0.01" value="${p?.price??''}" class="w-full border rounded-lg p-2"></label><label>ราคาทุน<input id="pCost" type="number" step="0.01" value="${p?.cost??''}" class="w-full border rounded-lg p-2"></label>
- <label>สต็อกเริ่มต้น<input id="pStock" type="number" value="${p?.stock??0}" class="w-full border rounded-lg p-2" ${p?'disabled':''}></label><label>เตือนเมื่อเหลือ ≤<input id="pLow" type="number" value="${p?.lowStock??state.config.low_stock_default}" class="w-full border rounded-lg p-2"></label>
- <label>หมวดหมู่<input id="pCategory" value="${esc(p?.category||'ทั่วไป')}" class="w-full border rounded-lg p-2"></label><label>ประเภทภาษี<select id="pTaxCategory" class="w-full border rounded-lg p-2"><option value="unassigned" ${(!p||!['taxable','non_taxable'].includes(p?.taxCategory))?'selected':''}>ยังไม่กำหนด</option><option value="non_taxable" ${p?.taxCategory==='non_taxable'?'selected':''}>ยกเว้น VAT / ไม่เสีย VAT</option><option value="taxable" ${p?.taxCategory==='taxable'?'selected':''}>เสีย VAT</option></select></label><label>หน่วยหลัก<input id="pBaseUnit" value="${esc(p?.unitName||'ชิ้น')}" class="w-full border rounded-lg p-2" placeholder="ชิ้น"></label><label>บาร์โค้ดหน่วยหลัก<div class="flex gap-2"><input id="pBarcode" value="${esc(p?.barcode||productBarcodeDraft||'')}" inputmode="numeric" class="w-full border rounded-lg p-2" placeholder="สแกนหรือพิมพ์บาร์โค้ด"><button type="button" onclick="startProductBarcodeScanner('field')" class="px-3 rounded-lg bg-indigo-100 text-indigo-700 font-bold" title="สแกนบาร์โค้ดด้วยกล้อง">📷</button></div></label><div class="col-span-2 border rounded-xl p-3 bg-emerald-50"><div class="flex justify-between items-center gap-2"><div><b>📦 หลายหน่วยขาย / หลายบาร์โค้ด</b><div class="text-xs text-slate-500">เช่น แพ็ก = 6 ชิ้น, ลัง = 24 ชิ้น และกำหนดราคาขาย/บาร์โค้ดแยกได้</div></div><button type="button" onclick="addProductUnitRow()" class="px-3 py-2 rounded-lg bg-emerald-600 text-white font-bold">+ เพิ่มหน่วย</button></div><div id="productUnitRows" class="space-y-2 mt-3">${productUnitRowsHtml(p)}</div></div><label class="col-span-2">คำค้นเพิ่มเติม / ยี่ห้อ / ชื่อเรียก<input id="pKeywords" value="${esc(p?.keywords||'')}" placeholder="เช่น โค้ก coca cola น้ำอัดลม" class="w-full border rounded-lg p-2"></label><label>ผู้ขาย / เจ้าหนี้<select id="pSupplier" class="w-full border rounded-lg p-2"><option value="">ไม่ระบุ</option>${state.suppliers.map(s=>`<option value="${s.id}" ${p?.supplierId===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label><label>วันหมดอายุ<input id="pExpiry" type="date" value="${esc(p?.expiryDate||'')}" class="w-full border rounded-lg p-2"></label><label>เตือนก่อนหมดอายุ (วัน)<input id="pExpiryWarn" type="number" min="0" value="${n(p?.expiryWarnDays,state.settings.expiryWarnDays||30)}" class="w-full border rounded-lg p-2"></label></div>
- <div class="flex gap-2 mt-5"><button onclick="cancelProductPhotoJob();productOcrSource='';productImageDraft='';productBarcodeDraft='';closeModal(this)" class="flex-1 bg-slate-200 rounded-lg p-2">ยกเลิก</button><button onclick="saveProduct('${p?.id||''}',this)" class="flex-1 text-white rounded-lg p-2" style="background:${state.config.primary_action_color}">บันทึก</button></div></div>`
+  const compact=window.matchMedia('(max-width:767px), (max-width:950px) and (pointer:coarse)').matches;
+  return `<div class="app-product-form" data-product-form="1" role="dialog" aria-modal="true" aria-labelledby="productFormTitle">
+  <header class="product-form-header"><h3 id="productFormTitle">${p?'✏️ แก้ไขสินค้า':'➕ เพิ่มสินค้า'}</h3></header>
+  <div class="product-form-body" oninput="setProductFormFeedback('',null,this.closest('.app-product-form'))">
+    <div class="product-form-grid">
+      <label class="product-field product-wide"><span>ชื่อสินค้า <span class="text-red-600">*</span></span><input id="pName" value="${esc(p?.name||'')}" placeholder="กรอกชื่อ หรือถ่ายรูปฉลาก" autocomplete="off" required></label>
+      <section class="product-photo product-wide" aria-label="รูปสินค้าและอ่านชื่ออัตโนมัติ">
+        <div class="product-photo-top"><div class="product-photo-preview"><img id="pImagePreview" src="${productImageDraft}" alt="รูปสินค้า" class="${productImageDraft?'block':'hidden'}"><div id="pImageEmpty" class="${productImageDraft?'hidden':'block'} text-center text-slate-500 text-xs p-1">ไม่มีรูป</div></div>
+          <div><input id="pCameraInput" type="file" accept="image/*" capture="environment" onchange="previewProductImage(event)" class="hidden"><input id="pGalleryInput" type="file" accept="image/*" onchange="previewProductImage(event)" class="hidden">
+            <div class="product-photo-buttons"><button type="button" onclick="document.getElementById('pCameraInput').click()" class="bg-indigo-600 text-white rounded-lg font-bold">📷 ถ่ายรูป</button><button type="button" onclick="document.getElementById('pGalleryInput').click()" class="bg-sky-100 text-sky-900 rounded-lg font-semibold">🖼 เลือกรูป</button><button id="pReadNameBtn" type="button" onclick="retryProductImageName()" class="bg-emerald-100 text-emerald-900 rounded-lg font-semibold">อ่านชื่อ</button><button type="button" onclick="clearProductImage()" class="bg-slate-200 text-slate-700 rounded-lg">ลบรูป</button></div>
+            ${getSyncCfg().url&&getSyncCfg().token?`<button type="button" onclick="requestProductCloudAI()" class="mt-2 px-3 py-2 rounded-lg bg-indigo-50 text-indigo-800">AI ออนไลน์</button>`:''}</div></div>
+        <p id="pImageInfo" class="text-xs text-slate-500 mt-1"></p><div id="pRecognitionInfo" role="status" aria-live="polite" class="mt-2 text-xs rounded-lg p-2 bg-emerald-50 text-emerald-800">${state.settings.aiProductRecognitionEnabled!==false?'ถ่ายฉลากชัด ๆ เพื่อกรอกชื่ออัตโนมัติ':'กดอ่านชื่อเพื่ออ่านฉลากจากรูป'}</div><div id="pMatchInfo" class="hidden mt-2 text-xs rounded-lg p-2"></div>
+      </section>
+      <label class="product-field product-wide">บาร์โค้ด<div class="product-barcode"><input id="pBarcode" value="${esc(p?.barcode||productBarcodeDraft||'')}" inputmode="numeric" autocomplete="off" placeholder="สแกน / พิมพ์บาร์โค้ด" onkeydown="productBarcodeNext(event)"><button type="button" onclick="startProductBarcodeScanner('field')" class="rounded-lg bg-indigo-100 text-indigo-800 font-bold" title="สแกนบาร์โค้ดด้วยกล้อง">📷 สแกน</button></div></label>
+      <label class="product-field"><span>ราคาขาย (บาท) <span class="text-red-600">*</span></span><input class="product-numeric" id="pPrice" type="number" min="0" step="0.01" inputmode="decimal" value="${p?.price??''}" placeholder="0.00" required></label>
+      <label class="product-field">ราคาทุน (บาท)<input class="product-numeric" id="pCost" type="number" min="0" step="0.01" inputmode="decimal" value="${p?.cost??''}" placeholder="0.00"></label>
+      <label class="product-field">${p?'สต็อกคงเหลือ':'สต็อกเริ่มต้น'}<input class="product-numeric" id="pStock" type="number" min="0" step="1" inputmode="numeric" value="${p?.stock??0}" ${p?'disabled':''}></label>
+      <label class="product-field">หมวดหมู่<input id="pCategory" value="${esc(p?.category||'ทั่วไป')}"></label>
+      <label class="product-field product-wide">ประเภทภาษี<select id="pTaxCategory"><option value="unassigned" ${(!p||!['taxable','non_taxable'].includes(p?.taxCategory))?'selected':''}>ยังไม่กำหนด</option><option value="non_taxable" ${p?.taxCategory==='non_taxable'?'selected':''}>ยกเว้น VAT / ไม่เสีย VAT</option><option value="taxable" ${p?.taxCategory==='taxable'?'selected':''}>เสีย VAT</option></select></label>
+    </div>
+    <details class="product-extra" ${compact?'':'open'}><summary>ข้อมูลเพิ่มเติม: หน่วยขาย / วันหมดอายุ / อื่น ๆ</summary>
+      <div class="product-extra-body product-form-grid">
+        <label class="product-field">หน่วยหลัก<input id="pBaseUnit" value="${esc(p?.unitName||'ชิ้น')}" placeholder="ชิ้น"></label>
+        <label class="product-field">เตือนเมื่อเหลือ ≤<input id="pLow" type="number" min="0" step="1" inputmode="numeric" value="${p?.lowStock??state.config.low_stock_default}"></label>
+        <label class="product-field product-wide">คำค้น / ยี่ห้อ / ชื่อเรียก<input id="pKeywords" value="${esc(p?.keywords||'')}" placeholder="เช่น โค้ก น้ำอัดลม"></label>
+        <label class="product-field product-wide">ผู้ขาย / เจ้าหนี้<select id="pSupplier"><option value="">ไม่ระบุ</option>${state.suppliers.map(s=>`<option value="${esc(s.id)}" ${p?.supplierId===s.id?'selected':''}>${esc(s.name)}</option>`).join('')}</select></label>
+        <label class="product-field product-wide">วันหมดอายุ<input id="pExpiry" type="date" value="${esc(p?.expiryDate||'')}"></label>
+        <label class="product-field product-wide">เตือนก่อนหมดอายุ (วัน)<input id="pExpiryWarn" type="number" min="0" step="1" inputmode="numeric" value="${n(p?.expiryWarnDays,state.settings.expiryWarnDays||30)}"></label>
+        <section class="product-wide border rounded-xl p-3 bg-emerald-50"><div class="flex flex-wrap justify-between items-center gap-2"><div><b>📦 หลายหน่วยขาย / หลายบาร์โค้ด</b><div class="text-xs text-slate-500">แพ็ก = 6 ชิ้น, ลัง = 24 ชิ้น</div></div><button type="button" onclick="addProductUnitRow()" class="px-3 py-2 rounded-lg bg-emerald-600 text-white font-bold">+ เพิ่มหน่วย</button></div><div id="productUnitRows" class="space-y-2 mt-3">${productUnitRowsHtml(p)}</div></section>
+      </div>
+    </details>
+  </div>
+  <footer class="product-form-footer"><p id="productFormError" class="product-form-error" role="alert" hidden></p><div class="product-form-actions"><button type="button" onclick="cancelProductForm(this)" class="product-cancel-button">ยกเลิก</button><button type="button" id="productSaveBtn" data-enter-primary="true" data-edit-id="${esc(p?.id||'')}" onclick="saveProduct(this.dataset.editId,this)" class="product-save-button">✓ บันทึกสินค้า</button></div></footer>
+</div>`
 }
 function updateProductImagePreview(){const img=document.getElementById('pImagePreview'),empty=document.getElementById('pImageEmpty');if(!img||!empty)return;if(productImageDraft){img.src=productImageDraft;img.classList.remove('hidden');empty.classList.add('hidden')}else{img.removeAttribute('src');img.classList.add('hidden');empty.classList.remove('hidden')}}
 function clearProductImage(){cancelProductPhotoJob();productOcrSource='';const match=document.getElementById('pMatchInfo');if(match){match.textContent='';match.classList.add('hidden')}recognitionInfo('ถ่ายฉลากหรือเลือกรูปใหม่เพื่ออ่านชื่อสินค้า');productImageDraft='';productImageHashDraft='';productRecognitionCandidateId='';['pCameraInput','pGalleryInput'].forEach(id=>{const el=document.getElementById(id);if(el)el.value=''});updateProductImagePreview();const info=document.getElementById('pImageInfo');if(info)info.textContent='ลบรูปแล้ว • กดบันทึกเพื่อยืนยัน'}
@@ -1761,7 +1872,7 @@ function imageHashFromDataUrl(data){return new Promise((resolve,reject)=>{if(!sa
 function hashSimilarity(a,b){if(!a||!b||a.length!==b.length)return 0;let same=0;for(let i=0;i<a.length;i++)if(a[i]===b[i])same++;return same/a.length}
 async function ensureProductImageHashes(){let changed=false;for(const p of state.products){if(safeProductImage(p.image)&&!p.imageHash){try{p.imageHash=await imageHashFromDataUrl(p.image);changed=!!p.imageHash||changed}catch(e){}}}if(changed)persistState(false)}
 function recognitionInfo(text,type='ok'){const box=document.getElementById('pRecognitionInfo');if(!box)return;box.className='mt-2 text-xs rounded-lg p-2 '+(type==='warn'?'bg-amber-50 text-amber-800':type==='hit'?'bg-indigo-50 text-indigo-800':'bg-emerald-50 text-emerald-800');box.innerHTML=text}
-// Full Offline Mode v6.18.76 — on-device Thai/English OCR; no API key.
+// Mobile Product Easy v6.18.77 — on-device Thai/English OCR; no API key.
 let productPhotoJob=null, productOcrSource='', productOcrScriptPromise=null;
 function productPhotoActive(job){return !!job&&productPhotoJob===job&&job.nameEl.isConnected&&document.getElementById('pName')===job.nameEl&&document.getElementById('pImagePreview')===job.previewEl}
 function stopProductOcrWorker(job){if(job?.worker){const worker=job.worker;job.worker=null;try{Promise.resolve(worker.terminate()).catch(()=>{})}catch(e){}}}
@@ -1843,7 +1954,7 @@ async function requestProductCloudAI(){
   catch(e){if(productPhotoActive(job))recognitionInfo('AI ออนไลน์ไม่สำเร็จ • ใช้ OCR ในเครื่องหรือพิมพ์ชื่อเองได้','warn')}finally{clearTimeout(timer)}
 }
 function useRecognizedProduct(id){const p=state.products.find(x=>x.id===id);if(!p)return;const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v??''};set('pName',p.name);document.getElementById('pName')?.dispatchEvent(new Event('input',{bubbles:true}));set('pCategory',p.category);set('pPrice',p.price);set('pCost',p.cost);set('pLow',p.lowStock);set('pKeywords',p.keywords||'');set('pSupplier',p.supplierId||'');set('pExpiry',p.expiryDate||'');set('pExpiryWarn',p.expiryWarnDays||state.settings.expiryWarnDays||30);recognitionInfo(`คัดลอกข้อมูลจาก ${esc(p.name)} แล้ว • ตรวจสอบก่อนบันทึก เพื่อไม่ให้สร้างสินค้าซ้ำ`,'hit')}
-function openRecognizedStock(id){cancelProductPhotoJob();productOcrSource='';document.querySelectorAll('.fixed.inset-0').forEach(x=>x.remove());productImageDraft='';productImageHashDraft='';productRecognitionCandidateId='';adjustStock(id)}
+function openRecognizedStock(id){cancelProductPhotoJob();productOcrSource='';document.querySelectorAll('.fixed.inset-0').forEach(x=>x.remove());syncModalScrollLock();productImageDraft='';productImageHashDraft='';productRecognitionCandidateId='';adjustStock(id)}
 async function previewProductImage(ev){
   const file=ev.target.files&&ev.target.files[0];if(!file)return;ev.target.value='';
   const previous=productPhotoJob,previousAuto=productPhotoActive(previous)&&!previous.nameTouched?previous.autoName:'';const job=beginProductPhotoJob();if(!job)return;job.preparing=true;
@@ -1872,13 +1983,25 @@ function productAuditChangeText(before,after){
 async function saveProduct(id,btn){
   if(id&&!requirePermission('editProduct','ไม่มีสิทธิ์แก้ไขสินค้าเดิม'))return;
   if(!id&&!requirePermission('addProduct','ไม่มีสิทธิ์เพิ่มสินค้า'))return;
-  if(productPhotoJob?.preparing&&productPhotoActive(productPhotoJob))return toast('กำลังเตรียมรูปสินค้า กรุณารอสักครู่',true);
-  const name=document.getElementById('pName').value.trim(),price=n(document.getElementById('pPrice').value,-1),cost=n(document.getElementById('pCost').value,0),category=document.getElementById('pCategory').value.trim()||'ทั่วไป',taxCategory=['taxable','non_taxable'].includes(document.getElementById('pTaxCategory')?.value)?document.getElementById('pTaxCategory').value:'unassigned',unitName=(document.getElementById('pBaseUnit')?.value||'ชิ้น').trim()||'ชิ้น',barcode=document.getElementById('pBarcode').value.trim(),units=readProductUnitsFromForm(price),lowStock=Math.max(0,n(document.getElementById('pLow').value,state.config.low_stock_default)),image=safeProductImage(productImageDraft),keywords=(document.getElementById('pKeywords')?.value||'').trim(),supplierId=document.getElementById('pSupplier')?.value||'',expiryDate=document.getElementById('pExpiry')?.value||'',expiryWarnDays=Math.max(0,n(document.getElementById('pExpiryWarn')?.value,state.settings.expiryWarnDays||30));if(image&&!productImageHashDraft){try{productImageHashDraft=await imageHashFromDataUrl(image)}catch(e){productImageHashDraft=''}}
-  if(!name||price<0)return toast('กรอกชื่อและราคาขายให้ถูกต้อง',true);
-  const known=allKnownProductBarcodes(id),codes=[barcode,...units.map(u=>u.barcode)].filter(Boolean).map(normalizeBarcodeInput);if(new Set(codes).size!==codes.length)return toast('มีบาร์โค้ดซ้ำกันในสินค้านี้',true);for(const code of codes){if(known.has(code))return toast(`บาร์โค้ด ${code} มีอยู่แล้วใน ${known.get(code)}`,true)}
-  if(id){const p=state.products.find(x=>x.id===id),before=JSON.parse(JSON.stringify(p||{})),oldCost=n(p?.cost),now=new Date().toISOString();Object.assign(p,{name,price,cost,category,taxCategory,unitName,units,barcode,lowStock,image,imageHash:image?(productImageHashDraft||p.imageHash||''):'',keywords,supplierId,expiryDate,expiryWarnDays,detailsUpdatedAt:now,detailsUpdatedBy:currentUser?.name||'ระบบ',detailsUpdatedByUserId:currentUser?.id||'',detailsUpdatedDeviceName:deviceDisplayName(),detailsUpdatedDeviceId:getDeviceId()});if(Math.abs(oldCost-cost)>.0001)addCostHistory(p,oldCost,cost,'แก้ไขสินค้า','');const changes=productAuditChangeText(before,p);audit('product_edit',`${name}${changes?' • '+changes:' • แก้ไขข้อมูลสินค้า'}`,'product',id)}
-  else{const stock=Math.max(0,Math.floor(n(document.getElementById('pStock').value))),now=new Date().toISOString();const p={id:uid('p'),name,price,cost,stock,category,taxCategory,unitName,units,barcode,lowStock,image,imageHash:productImageHashDraft||'',keywords,supplierId,expiryDate,expiryWarnDays,createdAt:now,createdBy:currentUser?.name||'ระบบ',createdByUserId:currentUser?.id||'',createdDeviceName:deviceDisplayName(),createdDeviceId:getDeviceId(),detailsUpdatedAt:now,detailsUpdatedBy:currentUser?.name||'ระบบ',detailsUpdatedByUserId:currentUser?.id||'',detailsUpdatedDeviceName:deviceDisplayName(),detailsUpdatedDeviceId:getDeviceId()};state.products.push(p);if(cost>0)addCostHistory(p,0,cost,'ต้นทุนเริ่มต้น','');if(stock)addStockLog(p,'opening',stock,0,stock,'สต็อกเริ่มต้น','',{source:'product_create',enteredDetail:'ลงสต็อกพร้อมสร้างสินค้า'});audit('product_create',`${name} • ราคา ${money(price)} • ทุน ${money(cost)} • สต็อกเริ่มต้น ${stock}${barcode?' • '+barcode:''}`,'product',p.id)}
+  const form=btn?.closest('.app-product-form');if(!form||!form.isConnected||form.dataset.saving==='1')return;
+  const nameField=form.querySelector('#pName'),priceField=form.querySelector('#pPrice');
+  if(!nameField.value.trim())return setProductFormFeedback('กรุณากรอกชื่อสินค้า',nameField,form);
+  if(!priceField.value.trim()||!Number.isFinite(Number(priceField.value))||Number(priceField.value)<0)return setProductFormFeedback('กรุณากรอกราคาขายให้ถูกต้อง',priceField,form);
+  if(productPhotoJob?.preparing&&productPhotoActive(productPhotoJob))return setProductFormFeedback('กำลังเตรียมรูปสินค้า กรุณารอสักครู่',null,form);
+  form.dataset.saving='1';btn.disabled=true;btn.textContent='กำลังบันทึก…';setProductFormFeedback('',null,form);
+  try{
+  const name=document.getElementById('pName').value.trim(),price=n(document.getElementById('pPrice').value,-1),cost=n(document.getElementById('pCost').value,0),category=document.getElementById('pCategory').value.trim()||'ทั่วไป',taxCategory=['taxable','non_taxable'].includes(document.getElementById('pTaxCategory')?.value)?document.getElementById('pTaxCategory').value:'unassigned',unitName=(document.getElementById('pBaseUnit')?.value||'ชิ้น').trim()||'ชิ้น',barcode=document.getElementById('pBarcode').value.trim(),units=readProductUnitsFromForm(price),lowStock=Math.max(0,n(document.getElementById('pLow').value,state.config.low_stock_default)),image=safeProductImage(productImageDraft),keywords=(document.getElementById('pKeywords')?.value||'').trim(),supplierId=document.getElementById('pSupplier')?.value||'',expiryDate=document.getElementById('pExpiry')?.value||'',expiryWarnDays=Math.max(0,n(document.getElementById('pExpiryWarn')?.value,state.settings.expiryWarnDays||30));const stockField=form.querySelector('#pStock'),startStock=Math.max(0,Math.floor(n(stockField.value))),costField=form.querySelector('#pCost');
+  if(costField.value!==''&&(!Number.isFinite(Number(costField.value))||Number(costField.value)<0))return setProductFormFeedback('ราคาทุนต้องไม่ติดลบ',costField,form);
+  let imageHash=productImageHashDraft;
+  if(image&&!imageHash){try{imageHash=await imageHashFromDataUrl(image)}catch(e){imageHash=''}}
+  if(!form.isConnected||document.getElementById('pName')!==nameField)return;
+  if(productImageDraft!==image||nameField.value.trim()!==name||Number(priceField.value)!==price)return setProductFormFeedback('ข้อมูลมีการเปลี่ยนแปลง กรุณากดบันทึกอีกครั้ง',null,form);
+  if(id&&!state.products.some(x=>x.id===id))return setProductFormFeedback('ไม่พบสินค้านี้แล้ว กรุณากลับไปเปิดใหม่',null,form);
+  const known=allKnownProductBarcodes(id),codes=[barcode,...units.map(u=>u.barcode)].filter(Boolean).map(normalizeBarcodeInput);if(new Set(codes).size!==codes.length)return setProductFormFeedback('มีบาร์โค้ดซ้ำกันในสินค้านี้',null,form);for(const code of codes){if(known.has(code))return setProductFormFeedback(`บาร์โค้ด ${code} มีอยู่แล้วใน ${known.get(code)}`,null,form)}
+  if(id){const p=state.products.find(x=>x.id===id),before=JSON.parse(JSON.stringify(p||{})),oldCost=n(p?.cost),now=new Date().toISOString();Object.assign(p,{name,price,cost,category,taxCategory,unitName,units,barcode,lowStock,image,imageHash:image?(imageHash||''):'',keywords,supplierId,expiryDate,expiryWarnDays,detailsUpdatedAt:now,detailsUpdatedBy:currentUser?.name||'ระบบ',detailsUpdatedByUserId:currentUser?.id||'',detailsUpdatedDeviceName:deviceDisplayName(),detailsUpdatedDeviceId:getDeviceId()});if(Math.abs(oldCost-cost)>.0001)addCostHistory(p,oldCost,cost,'แก้ไขสินค้า','');const changes=productAuditChangeText(before,p);audit('product_edit',`${name}${changes?' • '+changes:' • แก้ไขข้อมูลสินค้า'}`,'product',id)}
+  else{const stock=startStock,now=new Date().toISOString();const p={id:uid('p'),name,price,cost,stock,category,taxCategory,unitName,units,barcode,lowStock,image,imageHash:imageHash||'',keywords,supplierId,expiryDate,expiryWarnDays,createdAt:now,createdBy:currentUser?.name||'ระบบ',createdByUserId:currentUser?.id||'',createdDeviceName:deviceDisplayName(),createdDeviceId:getDeviceId(),detailsUpdatedAt:now,detailsUpdatedBy:currentUser?.name||'ระบบ',detailsUpdatedByUserId:currentUser?.id||'',detailsUpdatedDeviceName:deviceDisplayName(),detailsUpdatedDeviceId:getDeviceId()};state.products.push(p);if(cost>0)addCostHistory(p,0,cost,'ต้นทุนเริ่มต้น','');if(stock)addStockLog(p,'opening',stock,0,stock,'สต็อกเริ่มต้น','',{source:'product_create',enteredDetail:'ลงสต็อกพร้อมสร้างสินค้า'});audit('product_create',`${name} • ราคา ${money(price)} • ทุน ${money(cost)} • สต็อกเริ่มต้น ${stock}${barcode?' • '+barcode:''}`,'product',p.id)}
   cancelProductPhotoJob();productOcrSource='';saveState();productImageDraft='';productImageHashDraft='';productEditingId='';productRecognitionCandidateId='';productBarcodeDraft='';closeModal(btn);render();toast('บันทึกสินค้าแล้ว')
+  }catch(e){console.warn('Product save failed',e);if(form.isConnected)setProductFormFeedback('บันทึกไม่สำเร็จ กรุณาตรวจสอบพื้นที่เก็บข้อมูลและรายการสินค้าก่อนลองอีกครั้ง',null,form)}finally{if(form.isConnected){delete form.dataset.saving;btn.disabled=false;btn.textContent='✓ บันทึกสินค้า'}}
 }
 function deleteProduct(id){if(!requirePermission('deleteProduct','ไม่มีสิทธิ์ลบสินค้า'))return;const p=state.products.find(x=>x.id===id);if(p&&confirm(`ลบ ${p.name}?`)){state.products=state.products.filter(x=>x.id!==id);audit('product_delete',`${p.name} • บาร์โค้ด ${p.barcode||'-'} • ราคา ${money(p.price)} • ทุน ${money(p.cost)} • สต็อก ${n(p.stock)}`,'product',id);saveState();render()}}
 
@@ -1932,9 +2055,10 @@ function startProductBarcodeScanner(mode='new'){
   };
   setTimeout(()=>{try{
     scanner=new Html5Qrcode('reader');
-    scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:280,height:160}},txt=>{
+    const readerWidth=document.getElementById('reader')?.clientWidth||300,scanWidth=Math.max(120,Math.min(280,readerWidth-16)),scanHeight=Math.min(160,Math.round(scanWidth*.57));
+    scanner.start({facingMode:'environment'},{fps:10,qrbox:{width:scanWidth,height:scanHeight}},txt=>{
       if(locked)return;locked=true;const code=normalizeBarcodeInput(txt);if(!code){locked=false;return}beep();showSuccess(code);
-      const continueAfterScan=()=>{m.remove();if(mode==='field'){
+      const continueAfterScan=()=>{if(!m.isConnected)return;m.remove();syncModalScrollLock();if(mode==='field'){
         const input=document.getElementById('pBarcode');if(!input)return;
         const existing=state.products.find(p=>normalizeBarcodeInput(p.barcode)===code&&p.id!==productEditingId);
         input.value=code;if(existing)toast(`บาร์โค้ดนี้มีอยู่แล้ว: ${existing.name}`,true);else toast('✅ ใส่บาร์โค้ดในแบบฟอร์มแล้ว')
@@ -1944,8 +2068,8 @@ function startProductBarcodeScanner(mode='new'){
         const pr=stopScanner();
         if(pr&&typeof pr.then==='function')pr.finally(continueAfterScan);else continueAfterScan()
       },650)
-    },()=>{}).then(()=>scannerActive=true).catch(()=>{toast('เปิดกล้องไม่สำเร็จ',true);m.remove()})
-  }catch(e){toast('เครื่องนี้ไม่รองรับกล้อง',true);m.remove()}},200)
+    },()=>{}).then(()=>scannerActive=true).catch(()=>{toast('เปิดกล้องไม่สำเร็จ',true);m.remove();syncModalScrollLock()})
+  }catch(e){toast('เครื่องนี้ไม่รองรับกล้อง',true);m.remove();syncModalScrollLock()}},200)
 }
 
 // -----------------------

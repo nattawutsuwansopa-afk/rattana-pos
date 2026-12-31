@@ -1,7 +1,7 @@
-/* Rattana POS 6.18.76 — cache public application files only.
+/* Rattana POS 6.18.77 — cache public application files only.
    Never cache Supabase/API traffic, authentication, customer data or POSTs. */
 'use strict';
-const VERSION='6.18.76';
+const VERSION='6.18.77';
 const ROOT=new URL('./',self.registration.scope);
 const CACHE='rattana-offline-app-'+VERSION+'-'+ROOT.pathname;
 const OCR_CACHE='rattana-offline-ocr-v1-'+ROOT.pathname;
